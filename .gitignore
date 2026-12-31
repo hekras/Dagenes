@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Xcode – personlige indstillinger og byggeresultater
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Private dagbogsfiler og backups – må aldrig på GitHub
+Backup*/

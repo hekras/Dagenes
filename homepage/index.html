@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dagenes – dagbog, noter og opgaver</title>
+    <meta name="description" content="Dagenes er en dagbog, en notesbog og en opgaveliste i én app til Mac, iPhone og iPad. Alt gemmes som almindelige Markdown-filer, som du selv ejer.">
+    <meta name="color-scheme" content="light dark">
+    <style>
+        :root {
+            --text: #1d1d1f;
+            --muted: #5f5f66;
+            --background: #ffffff;
+            --surface: #f5f5f7;
+            --line: #d9d9de;
+            --accent: #0a66c2;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: #f5f5f7;
+                --muted: #a1a1a8;
+                --background: #111113;
+                --surface: #1c1c1f;
+                --line: #333338;
+                --accent: #5aa9ff;
+            }
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+        a { color: var(--accent); }
+        header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+        nav {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+            padding: 20px 0;
+            font-size: 15px;
+        }
+        nav a { text-decoration: none; }
+        .hero { padding: 48px 0 32px; text-align: center; }
+        .hero h1 { font-size: 48px; line-height: 1.1; margin: 0 0 8px; }
+        .hero p { font-size: 21px; color: var(--muted); margin: 0 auto; max-width: 560px; }
+        .platforms { margin-top: 16px; font-size: 15px; color: var(--muted); }
+        section { padding: 40px 0; border-top: 1px solid var(--line); }
+        h2 { font-size: 30px; margin: 0 0 16px; }
+        h3 { font-size: 19px; margin: 28px 0 6px; }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            padding: 0;
+            list-style: none;
+        }
+        .features li { background: var(--surface); border-radius: 14px; padding: 16px 18px; }
+        .features strong { display: block; margin-bottom: 4px; }
+        .contact { background: var(--surface); border-radius: 14px; padding: 18px 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 16px; }
+        th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+        th { white-space: nowrap; }
+        code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; background: var(--surface); padding: 1px 5px; border-radius: 5px; }
+        .updated { color: var(--muted); font-style: italic; }
+        footer { padding: 32px 24px 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+        /* The user guide (made from Assets/README.md) */
+        .guide h2 { font-size: 30px; }
+        .guide h3 { font-size: 24px; margin: 40px 0 10px; }
+        .guide h4 { font-size: 19px; margin: 24px 0 6px; }
+        .guide h5 { font-size: 17px; margin: 18px 0 4px; }
+        .guide h2, .guide h3, .guide h4, .guide h5 { scroll-margin-top: 16px; }
+        .guide p { margin: 8px 0; }
+        .guide ul, .guide ol { padding-left: 1.6em; }
+        .guide li { margin: 3px 0; }
+        .guide li.task { list-style: none; }
+        .guide li.task > .checkbox { display: inline-block; width: 1.2em; margin-left: -1.4em; color: var(--muted); }
+        .guide li.task.done > .checkbox { color: var(--accent); }
+        .guide li.task.in-progress > .checkbox { color: orange; }
+        .guide li.task.cancelled { color: var(--muted); text-decoration: line-through; }
+        .guide blockquote { margin: 12px 0; padding: 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
+        .guide hr { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
+        .guide pre { background: var(--surface); padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+        .guide pre code { background: none; padding: 0; }
+        .guide mark { background: rgba(255, 214, 10, 0.4); color: inherit; }
+        .guide figure { margin: 20px 0; text-align: center; }
+        .guide img { max-width: 100%; height: auto; border-radius: 10px; }
+        .guide figure img { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12); }
+        .guide figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+        .guide .table { overflow-x: auto; margin: 12px 0; }
+        .guide table { font-size: 15px; }
+        .guide th, .guide td { border-bottom: 1px solid var(--line); }
+        .guide thead th { background: var(--surface); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#funktioner">Funktioner</a>
+            <a href="#vejledning">Vejledning</a>
+            <a href="#support">Support</a>
+            <a href="#privatliv">Privatliv</a>
+        </nav>
+        <div class="hero">
+            <h1>Dagenes</h1>
+            <p>Din dagbog, dine noter og dine opgaver i almindelige Markdown-filer, som du selv ejer.</p>
+            <p class="platforms">Til Mac, iPhone og iPad · synkroniseret via iCloud Drive</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="funktioner">
+            <h2>Funktioner</h2>
+            <p>Hver dag får sin egen side, og alt gemmes som almindelige Markdown-filer i en mappe, du selv vælger. Du kan åbne filerne i andre apps, tage backup, som du vil, og have den samme dagbog på alle dine enheder.</p>
+            <ul class="features">
+                <li><strong>Skriv</strong>Markdown-editor med formateret forhåndsvisning, billeder, tabeller og skabeloner med dagens begivenheder, sted og vejr.</li>
+                <li><strong>Husk</strong>Opgaver og påmindelser fra alle dine filer, med forfaldsdatoer, prioriteter, notifikationer og widget.</li>
+                <li><strong>Planlæg</strong>Projekter ud fra tags, tidslinje (Gantt-diagram) og kalender.</li>
+                <li><strong>Se tilbage</strong>"On This Day", ugentlige og månedlige evalueringer, søgning og tags.</li>
+                <li><strong>Del og gem</strong>Eksportér som PDF eller webside (og ODT på Mac). Siri og Genveje.</li>
+                <li><strong>Privat</strong>Ingen konto, ingen reklamer, ingen sporing. Lås appen med Face ID eller Touch ID.</li>
+            </ul>
+        </section>
+
+        <section id="vejledning" class="guide">
+            <!-- VEJLEDNING START: made from Assets/README.md, don't edit by hand -->
+<h2 id="dagenes--brugervejledning">Dagenes – Brugervejledning</h2>
+<p>Dagenes er en app til dagbog, noter og opgaver på <strong>Mac, iPhone og iPad</strong>. Hver dag har sin egen Markdown-fil. Appen giver dig en kalender, en Markdown-editor med formateret forhåndsvisning, påmindelser med notifikationer, opgaver og projekter samlet fra alle dine filer, tags, søgning og en filoversigt til dine noter, billeder og PDF'er.</p>
+<p>Alt gemmes som almindelige tekstfiler i en mappe, du selv vælger, så du også kan åbne og redigere dem i andre apps som Obsidian, TextEdit eller Finder. Ligger mappen i iCloud Drive, har du den samme dagbog på alle dine enheder.</p>
+<p><strong>Sådan læser du vejledningen:</strong> Det meste virker ens overalt. Hvor betjeningen er forskellig, står det med et mærke:</p>
+<blockquote><p>🖥 <strong>Kun på Mac</strong> – findes kun i Mac-udgaven, eller betjenes sådan kun på Mac.</p><p>📱 <strong>Kun på iPhone og iPad</strong> – findes kun på iPhone og iPad, eller betjenes sådan kun der.</p></blockquote>
+<p>Knapperne og menuerne nævnes med deres danske navne. Bruger din enhed engelsk, viser appen de engelske navne i stedet.</p>
+<p>De gule talebobler på billederne viser, hvad der sker, når du trykker eller klikker et sted.</p>
+<figure><img src="images/edit-and-preview.png" alt="Den samme dag i Rediger (til venstre) og Vis (til højre)" loading="lazy"><figcaption>Den samme dag i Rediger (til venstre) og Vis (til højre)</figcaption></figure>
+<hr>
+<h3 id="indhold">Indhold</h3>
+<ol><li><a href="#kom-i-gang">Kom i gang</a>
+</li><li><a href="#mac-iphone-og-ipad--forskellene">Mac, iPhone og iPad – forskellene</a>
+</li><li><a href="#vinduet">Vinduet</a>
+</li><li><a href="#på-iphone-og-ipad">På iPhone og iPad</a>
+</li><li><a href="#kalenderen">Kalenderen</a>
+</li><li><a href="#skriv-i-editoren">Skriv i editoren</a>
+</li><li><a href="#formateringslinjen">Formateringslinjen</a>
+</li><li><a href="#forhåndsvisning-og-markdown">Forhåndsvisning og Markdown</a>
+</li><li><a href="#links">Links</a>
+</li><li><a href="#billeder">Billeder</a>
+</li><li><a href="#eksport-pdf-webside-og-odt">Eksport: PDF, webside og ODT</a>
+</li><li><a href="#opgaver-og-påmindelser">Opgaver og påmindelser</a>
+</li><li><a href="#forfaldsdatoer-prioriteter-og-status">Forfaldsdatoer, prioriteter og status</a>
+</li><li><a href="#delopgaver">Delopgaver</a>
+</li><li><a href="#gentagne-opgaver">Gentagne opgaver</a>
+</li><li><a href="#projekter">Projekter</a>
+</li><li><a href="#tidslinjen">Tidslinjen</a>
+</li><li><a href="#notifikationer-for-påmindelser">Notifikationer for påmindelser</a>
+</li><li><a href="#skabeloner">Skabeloner</a>
+</li><li><a href="#tilbageblik-på-denne-dag-evalueringer-og-læsning">Tilbageblik: På denne dag, evalueringer og læsning</a>
+</li><li><a href="#tags">Tags</a>
+</li><li><a href="#søgning">Søgning</a>
+</li><li><a href="#filpanelet">Filpanelet</a>
+</li><li><a href="#lås-med-face-id-eller-touch-id">Lås med Face ID eller Touch ID</a>
+</li><li><a href="#widget-siri-og-spotlight">Widget, Siri og Spotlight</a>
+</li><li><a href="#tastaturgenveje">Tastaturgenveje</a>
+</li><li><a href="#sådan-gemmes-dine-filer">Sådan gemmes dine filer</a>
+</li><li><a href="#tips-og-fejlfinding">Tips og fejlfinding</a>
+</li></ol>
+<hr>
+<h3 id="kom-i-gang">Kom i gang</h3>
+<ol><li>Åbn appen. Første gang står der <strong>Ingen dagbogsmappe</strong>.
+</li><li>Klik eller tryk på <strong>Vælg mappe…</strong>, og vælg mappen med dine dagbogsfiler (for eksempel <code>iCloud Drive/Dagbog</code>).
+</li><li>Det var det – appen husker mappen fremover.
+</li></ol>
+<p>Vil du skifte til en anden mappe senere, så brug <strong>mappeknappen</strong> i værktøjslinjen (<strong>Vælg dagbogsmappe</strong>). 📱 På iPhone ligger den i menuen <strong>⋯</strong>.</p>
+<p><strong>Den samme dagbog på Mac og iPhone:</strong> Læg dagbogsmappen i <strong>iCloud Drive</strong>, og vælg den samme mappe på hver enhed. Ændringer kommer frem på de andre enheder efter få sekunder, når de er på nettet. Dine <a href="#favoritter">favoritter</a> følger med, fordi de gemmes i dagbogsmappen.</p>
+<blockquote><p>Appen kører i en sandkasse, så den kan kun se den mappe, du vælger (og alt i den).</p></blockquote>
+<p>Når du lukker appen og åbner den igen, kommer du tilbage til den samme dag eller note, på det sted hvor du læste eller skrev.</p>
+<hr>
+<h3 id="mac-iphone-og-ipad--forskellene">Mac, iPhone og iPad – forskellene</h3>
+<p>Dagbogen, opgaverne og filerne er de samme overalt. Det er kun betjeningen, der er forskellig:</p>
+<div class="table"><table><thead><tr><th>Det du vil</th><th>🖥 Mac</th><th>📱 iPhone og iPad</th></tr></thead>
+<tbody>
+<tr><td>Åbne en dag eller note</td><td>Klik</td><td>Kort tryk</td></tr>
+<tr><td>Menuen med flere valg (status, favorit, omdøb …)</td><td>Højreklik</td><td>Hold fingeren på punktet</td></tr>
+<tr><td>Se en dags påmindelser og tidsrum i kalenderen</td><td>Hold musen over dagen</td><td>Hold fingeren på dagen</td></tr>
+<tr><td>Gå til næste eller forrige dag</td><td>Klik i kalenderen</td><td>Stryg til venstre eller højre i <strong>Vis</strong></td></tr>
+<tr><td>Panelerne (kalender, filer, projekter …)</td><td>Altid i venstre side</td><td>iPhone: <strong>☰</strong> øverst til venstre. iPad: i venstre side, som på Mac</td></tr>
+<tr><td>Formatere markeret tekst</td><td><a href="#formateringslinjen">Formateringslinjen</a></td><td>–</td></tr>
+<tr><td>Indsætte et billede</td><td>Kopiér og <strong>⌘V</strong></td><td>Fotoknappen: Fotos eller kameraet</td></tr>
+<tr><td>Eksportere som PDF, webside eller ODT</td><td>Eksportknappen</td><td>–</td></tr>
+<tr><td>Låse dagbogen</td><td>Menuen <strong>Dagenes</strong></td><td>Menuen <strong>⋯</strong> (iPhone) eller låseknappen (iPad)</td></tr>
+<tr><td>Zoome i tidslinjen</td><td>Knapperne, <strong>⌘</strong> + rul, eller knib på pegefladen</td><td>Knapperne, eller knib med to fingre</td></tr>
+<tr><td>Tastaturgenveje</td><td>Ja</td><td>–</td></tr>
+</tbody></table></div>
+<hr>
+<h3 id="vinduet">Vinduet</h3>
+<blockquote><p>🖥 Sådan ser vinduet ud på <strong>Mac</strong> og på en <strong>iPad</strong> i fuld bredde. På iPhone ser det anderledes ud – se <a href="#på-iphone-og-ipad">På iPhone og iPad</a>.</p></blockquote>
+<p>Fra venstre mod højre:</p>
+<div class="table"><table><thead><tr><th>Område</th><th>Hvad det bruges til</th></tr></thead>
+<tbody>
+<tr><td><strong>Ikonstribe</strong></td><td>Altid yderst til venstre. En knap for hvert sidepanel: 📅 Kalender, 📁 Filer, 💼 Projekter og # Tags, og nederst 📊 <a href="#tidslinjen">Tidslinjen</a>. Klik på en knap for at vise dens panel (ét ad gangen); klik igen for at skjule det.</td></tr>
+<tr><td><strong>Sidepanel</strong></td><td>Det panel, du har valgt i ikonstriben. Hvert panel har også en <strong>sidebjælkeknap</strong> (▯) i toppen, som skjuler det.</td></tr>
+<tr><td><strong>Editor</strong></td><td>Den valgte dags indlæg, eller den valgte note, billede eller PDF.</td></tr>
+<tr><td><strong>Søgeresultater</strong></td><td>Til højre, efter en søgning (se <a href="#søgning">Søgning</a>).</td></tr>
+</tbody></table></div>
+<p><strong>Værktøjslinjen øverst:</strong></p>
+<div class="table"><table><thead><tr><th>Knap</th><th>Hvad den gør</th></tr></thead>
+<tbody>
+<tr><td><strong>⌂</strong> (hus)</td><td>Går til dagens indlæg (<strong>⇧⌘T</strong>).</td></tr>
+<tr><td><strong>🔔 Klokke</strong></td><td>Vises kun, når en påmindelse forfalder i dag og ikke er klaret. Den viser den første; klik for at åbne det indlæg eller den note, den står i. Er der flere, er den en menu med alle dagens påmindelser.</td></tr>
+<tr><td><strong>Mappe</strong></td><td>Vælg en anden dagbogsmappe.</td></tr>
+<tr><td><strong>Søgefelt</strong></td><td>Søg i alle filer (se <a href="#søgning">Søgning</a>).</td></tr>
+</tbody></table></div>
+<p>Appen husker, hvilket panel du havde åbent.</p>
+<hr>
+<h3 id="på-iphone-og-ipad">På iPhone og iPad</h3>
+<blockquote><p>📱 <strong>Kun på iPhone og iPad</strong></p></blockquote>
+<p>På iPhone fylder dagen hele skærmen. Knapperne øverst og et par fingerbevægelser giver dig resten:</p>
+<figure><img src="images/iphone-day.png" alt="En dag på iPhone, med talebobler der viser knapperne og fingerbevægelserne" loading="lazy"><figcaption>En dag på iPhone, med talebobler der viser knapperne og fingerbevægelserne</figcaption></figure>
+<div class="table"><table><thead><tr><th>Knap eller bevægelse</th><th>Hvad den gør</th></tr></thead>
+<tbody>
+<tr><td><strong>☰</strong></td><td>Åbner panelerne: kalender, filer, projekter, tags og tidslinjen</td></tr>
+<tr><td><strong>⌂</strong></td><td>Til i dag</td></tr>
+<tr><td><strong>🔔</strong> (i midten)</td><td>Dagens påmindelser, når der er nogen</td></tr>
+<tr><td><strong>⋯</strong></td><td>Vis eller skjul søgeresultater, vælg dagbogsmappe, og <a href="#lås-med-face-id-eller-touch-id">låsen</a></td></tr>
+<tr><td><strong>📄+</strong></td><td>Indsæt en <a href="#skabeloner">skabelon</a></td></tr>
+<tr><td><strong>🖼+</strong></td><td>Indsæt et <a href="#indsæt-billeder">foto fra Fotos eller kameraet</a></td></tr>
+<tr><td><strong>Stryg til venstre</strong></td><td>Næste dag (i <strong>Vis</strong>)</td></tr>
+<tr><td><strong>Stryg til højre</strong></td><td>Dagen før (i <strong>Vis</strong>)</td></tr>
+<tr><td><strong>Søgefeltet</strong> nederst</td><td>Søg i alle filer</td></tr>
+</tbody></table></div>
+<p><strong>Stryg mellem sider:</strong> I <strong>Vis</strong> går du en dag frem ved at stryge til venstre og en dag tilbage ved at stryge til højre. Har du en <strong>note</strong> åben, går du i stedet til den næste eller forrige note i samme mappe, i alfabetisk rækkefølge, som i filpanelet. I <strong>Rediger</strong> kan du ikke stryge, så du ikke skifter side ved et uheld, mens du skriver.</p>
+<h4 id="panelerne">Panelerne</h4>
+<p>Tryk på <strong>☰</strong> for at åbne panelerne. De glider ind fra venstre over dagen:</p>
+<figure><img src="images/iphone-panels.png" alt="Panelerne på iPhone med kalenderen" loading="lazy"><figcaption>Panelerne på iPhone med kalenderen</figcaption></figure>
+<ul><li>Vælg et panel i ikonstriben til venstre.
+</li><li>Tryk på en dag, en note eller et punkt i en liste for at åbne det. Panelerne lukker så af sig selv.
+</li><li>Tryk på den mørke del til højre for at lukke panelerne uden at vælge noget.
+</li><li><strong>Hold fingeren på en dag</strong> i kalenderen for at se dagens tidsrum, påmindelser og opgaver.
+</li></ul>
+<p>På en <strong>iPad</strong> i fuld bredde står panelerne altid i venstre side, som på Mac. Har du appen i et smalt vindue ved siden af en anden app, ser den ud som på iPhone.</p>
+<hr>
+<h3 id="kalenderen">Kalenderen</h3>
+<figure><img src="images/calendar.png" alt="Kalenderen" loading="lazy"><figcaption>Kalenderen</figcaption></figure>
+<p>Kalenderen viser <strong>to måneder</strong> ad gangen. Brug <strong>‹</strong> og <strong>›</strong> øverst til at gå en måned tilbage eller frem.</p>
+<ul><li><strong>Ugerne går fra mandag til søndag</strong>, én uge pr. række.
+</li><li><strong>Ugenumre</strong> vises til venstre for hver uge (ISO-ugenumre, som bruges i Danmark).
+</li><li><strong>Navne på dage og måneder</strong> følger sproget og områdeindstillingerne på din Mac.
+</li></ul>
+<p>Klik på en dag for at åbne dens indlæg i editoren. Har dagen intet indlæg endnu, får du en tom side – begynd bare at skrive, eller brug <a href="#skabeloner">dagsskabelonen</a>.</p>
+<h4 id="hvad-markeringerne-betyder">Hvad markeringerne betyder</h4>
+<div class="table"><table><thead><tr><th>Markering</th><th>Betydning</th></tr></thead>
+<tbody>
+<tr><td>Udfyldt cirkel i accentfarven</td><td>I dag</td></tr>
+<tr><td>Ring i accentfarven</td><td>Den valgte dag</td></tr>
+<tr><td>Lille prik under tallet</td><td>Dagen har et dagbogsindlæg</td></tr>
+<tr><td><strong>Mørkeblå cirkel med blå kant</strong></td><td>En påmindelse forfalder den dag og er ikke klaret endnu</td></tr>
+<tr><td><strong>Mørkegrå ring</strong></td><td>Der var påmindelser den dag, og de er alle klaret</td></tr>
+</tbody></table></div>
+<p>🖥 <strong>Hold musen over en dag</strong> for at se dens tidsrum og påmindelser i en lille boks under dagen (efter et kvart sekund): først dagen, så én linje for hver – ⏳ for et tidsrum og ⏰ for en påmindelse – med tidspunktet den dag (f.eks. <em>⏳ 09:00–11:30 Course</em>, eller <em>⏳ –17:00 Conference</em> på sidste dag). Klarede er overstreget. Flytter du videre til næste dag, vises dens boks med det samme; et klik på dagen virker som normalt.</p>
+<p>📱 På iPhone og iPad <strong>holder du fingeren på dagen</strong> i stedet. Så vises den samme oversigt, og du kan trykke på <strong>Åbn</strong> for at åbne dagen.</p>
+<p>Vælger du en dag uden for de to viste måneder (for eksempel fra opgavelisten), springer kalenderen dertil.</p>
+<p><strong>Klik på et ugenummer</strong> for at evaluere ugen, eller <strong>klik på et månedsnavn</strong> for at evaluere måneden – se <a href="#tilbageblik-på-denne-dag-evalueringer-og-læsning">Tilbageblik</a>.</p>
+<p>Under kalenderen kommer <strong>På denne dag</strong> (indlæg fra samme dato i tidligere år) og derefter listerne <strong>Påmindelser</strong> og <strong>Opgaver</strong> – se <a href="#opgaver-og-påmindelser">Opgaver og påmindelser</a>.</p>
+<hr>
+<h3 id="skriv-i-editoren">Skriv i editoren</h3>
+<p>Øverst i editoren står datoen (eller notens navn), en <strong>Indsæt skabelon</strong>-knap (📄+, se <a href="#skabeloner">Skabeloner</a>), en <strong>Rediger / Vis</strong>-omskifter og:</p>
+<ul><li>🖥 på Mac: en <strong>Eksporter</strong>-knap (se <a href="#eksport-pdf-webside-og-odt">Eksport</a>),
+</li><li>📱 på iPhone og iPad: en <strong>fotoknap</strong> (🖼+, se <a href="#indsæt-billeder">Billeder</a>).
+</li></ul>
+<ul><li><strong>Rediger</strong> viser den rå Markdown-tekst med en skrift med fast bredde og stavekontrol.
+</li><li><strong>Vis</strong> viser teksten formateret – se <a href="#forhåndsvisning-og-markdown">Forhåndsvisning og Markdown</a>. Appen husker, hvilken du brugte sidst.
+</li></ul>
+<h4 id="gemning">Gemning</h4>
+<p>Du behøver aldrig at gemme. Appen gemmer automatisk:</p>
+<ul><li>et sekund efter du holder op med at skrive,
+</li><li>når du skifter til en anden dag eller fil,
+</li><li>når du skifter til en anden app, lukker vinduet eller afslutter,
+</li><li>med det samme, når du sætter et flueben.
+</li></ul>
+<h4 id="tomme-indlæg">Tomme indlæg</h4>
+<ul><li>Sletter du <strong>al tekst i en dags indlæg</strong>, fjernes filen (så dagen ikke længere har en prik).
+</li><li>Tømmer du en <strong>note</strong>, bliver filen – den er bare tom. Du kan altså ikke miste en note ved et uheld på den måde.
+</li></ul>
+<h4 id="skriv-en-dato-med-">Skriv en dato med <code>(@</code></h4>
+<p>Skriv <code>(@</code> i <strong>Rediger</strong>, så åbner et lille vindue, hvor du vælger tidspunktet i stedet for at skrive det:</p>
+<figure><img src="images/reminder-picker.png" alt="Vinduet, der åbner efter (@" loading="lazy"><figcaption>Vinduet, der åbner efter (@</figcaption></figure>
+<ul><li>Vælg <strong>Påmindelse</strong> (et tidspunkt), <strong>Tidsrum</strong> (start og slut, evt. hele dage) eller <strong>Forfaldsdato</strong> (en forfaldsdato).
+</li><li>Under valgene står præcis det, der bliver skrevet, så du lærer formatet.
+</li><li>Tryk <strong>Indsæt</strong>, så indsættes resten, f.eks. <code>2026-12-03 09:00)</code>. <strong>Annuller</strong> lader <code>(@</code> stå, så du kan skrive selv.
+</li></ul>
+<p>Det virker på både Mac og iPhone/iPad. Formatet er beskrevet under <a href="#opgaver-og-påmindelser">Opgaver og påmindelser</a>.</p>
+<h4 id="tastaturet-på-iphone">Tastaturet på iPhone</h4>
+<p>📱 Teksten ruller af sig selv, så det sted, du skriver, ikke skjules af tastaturet. Træk ned i teksten for at skjule tastaturet.</p>
+<h4 id="stavning">Stavning</h4>
+<p>🖥 Stavefejl understreges, mens du skriver, på det sprog din Mac genkender for hvert afsnit. Højreklik på et markeret ord for at få forslag. <strong>Rediger › Stavning og grammatik</strong> har de sædvanlige valg (stavekontrol mens du skriver, grammatik, automatisk rettelse); appen husker dem.</p>
+<h4 id="kopiér-klip-og-indsæt">Kopiér, klip og indsæt</h4>
+<blockquote><p>🖥 <strong>Kun på Mac</strong></p></blockquote>
+<ul><li><strong>⌘C</strong> / <strong>⌘X</strong> uden markering kopierer eller klipper <strong>hele den aktuelle linje</strong> – praktisk til at flytte eller kopiere linjer.
+</li><li><strong>⌘V</strong> med et billede på udklipsholderen gemmer billedet og indsætter et link til det (se <a href="#billeder">Billeder</a>).
+</li></ul>
+<hr>
+<h3 id="formateringslinjen">Formateringslinjen</h3>
+<blockquote><p>🖥 <strong>Kun på Mac.</strong> På iPhone og iPad skriver du formateringen selv, f.eks. <code>**fed**</code> – se <a href="#forhåndsvisning-og-markdown">Forhåndsvisning og Markdown</a>.</p></blockquote>
+<p>Markér noget tekst i editoren, så dukker en lille værktøjslinje op ved musemarkøren:</p>
+<figure><img src="images/format-toolbar.png" alt="Formateringslinjen" loading="lazy"><figcaption>Formateringslinjen</figcaption></figure>
+<p>Fra venstre mod højre:</p>
+<div class="table"><table><thead><tr><th>Knap</th><th>Hvad den gør</th><th>Markdown</th></tr></thead>
+<tbody>
+<tr><td><strong>B</strong></td><td>Fed</td><td><code>**tekst**</code></td></tr>
+<tr><td><em>I</em></td><td>Kursiv</td><td><code>_tekst_</code></td></tr>
+<tr><td>U</td><td>Understregning</td><td><code>&lt;u&gt;tekst&lt;/u&gt;</code></td></tr>
+<tr><td>S</td><td>Gennemstregning</td><td><code>~~tekst~~</code></td></tr>
+<tr><td>Overstregningspen</td><td>Fremhævning</td><td><code>==tekst==</code></td></tr>
+<tr><td>Punkter</td><td>Punktliste</td><td><code>- </code> i starten af hver linje</td></tr>
+<tr><td>Tal</td><td>Nummereret liste</td><td><code>1. </code>, <code>2. </code>, …</td></tr>
+<tr><td>Formindsk indrykning</td><td>Flytter linjerne ét niveau til venstre (fjerner fire mellemrum)</td><td></td></tr>
+<tr><td>Indryk</td><td>Flytter linjerne ét niveau til højre (tilføjer fire mellemrum)</td><td></td></tr>
+<tr><td><code>&lt;/&gt;</code></td><td>Kode: kode i linjen, eller en kodeblok for flere linjer</td><td><code>`tekst`</code> / <code>```</code></td></tr>
+</tbody></table></div>
+<ul><li>Klikker du på en knap, der allerede er brugt, fjernes formateringen igen (f.eks. gør <strong>B</strong> på fed tekst den normal).
+</li><li>Formateringer i linjen sættes om teksten på hver linje, ikke om listemarkører som <code>- </code> eller <code>1. </code>.
+</li><li>Værktøjslinjen lukker, når du har valgt en formatering. <strong>Indryk</strong> og <strong>Formindsk indrykning</strong> holder den åben, så du kan klikke flere gange i træk.
+</li><li><strong>Højreklik</strong> (eller ctrl-klik) i den markerede tekst for at åbne værktøjslinjen igen ved markøren. Højreklik andre steder viser den normale menu.
+</li><li>Markerer du med tastaturet (⇧ og piletasterne), vises værktøjslinjen over den markerede tekst.
+</li><li>Alle ændringer kan fortrydes med <strong>⌘Z</strong>.
+</li></ul>
+<hr>
+<h3 id="forhåndsvisning-og-markdown">Forhåndsvisning og Markdown</h3>
+<p>Forhåndsvisningen viser din Markdown formateret, i en behagelig læsestørrelse. Her er, hvad den forstår.</p>
+<h4 id="tekst">Tekst</h4>
+<pre><code class="language-markdown"># Overskrift 1
+## Overskrift 2
+### Overskrift 3
+Tekst med **fed**, _kursiv_, &lt;u&gt;understregning&lt;/u&gt;, ~~gennemstregning~~, ==fremhævning== og `kode`.
+Et [link](https://www.apple.com), et link skrevet direkte https://www.dr.dk og et #tag.
+&gt; Et citat vises i kursiv med en streg til venstre.
+
+---
+Tekst efter en skillelinje.</code></pre>
+<figure><img src="images/preview-text.png" alt="Tekstformatering i forhåndsvisningen" loading="lazy"><figcaption>Tekstformatering i forhåndsvisningen</figcaption></figure>
+<div class="table"><table><thead><tr><th>Du skriver</th><th>Du får</th></tr></thead>
+<tbody>
+<tr><td><code># Overskrift</code> … <code>###### Overskrift</code></td><td>Overskrifter i seks størrelser (der skal være et mellemrum efter <code>#</code>'erne, så <code>#tag</code> forbliver et tag)</td></tr>
+<tr><td>En tekstlinje med <code>===</code> eller <code>---</code> under</td><td>En overskrift (niveau 1 eller 2)</td></tr>
+<tr><td><code>**fed**</code>, <code>*kursiv*</code> eller <code>_kursiv_</code>, <code>&lt;u&gt;understreget&lt;/u&gt;</code>, <code>~~gennemstreget~~</code></td><td>Fed, kursiv, understreget, gennemstreget</td></tr>
+<tr><td><code>==fremhævet==</code></td><td>Fremhævet tekst</td></tr>
+<tr><td><code>`kode`</code></td><td>Kode med en skrift med fast bredde</td></tr>
+<tr><td><code>[tekst](https://…)</code> eller bare <code>https://…</code></td><td>Et link, der kan klikkes på</td></tr>
+<tr><td><code>&gt; citat</code></td><td>Citat med en streg til venstre</td></tr>
+<tr><td><code>---</code>, <code>***</code> eller <code>___</code> på sin egen linje</td><td>En skillelinje</td></tr>
+<tr><td><code>&lt;br&gt;</code></td><td>Et linjeskift</td></tr>
+</tbody></table></div>
+<h4 id="lister">Lister</h4>
+<pre><code class="language-markdown">- Punktliste
+- Et langt punkt, der fortsætter på næste linje, hvor det flugter med teksten
+    - Indrykket punkt (fire mellemrum)
+        - Endnu dybere
+1. Nummereret liste
+2. Andet punkt
+    1. Indrykket nummereret punkt</code></pre>
+<figure><img src="images/preview-lists.png" alt="Lister i forhåndsvisningen" loading="lazy"><figcaption>Lister i forhåndsvisningen</figcaption></figure>
+<ul><li>Punktlister (<code>- </code>, <code>* </code> eller <code>+ </code>) og nummererede lister (<code>1. </code> eller <code>1) </code>) er rykket ind, og lange punkter ombrydes pænt under deres tekst.
+</li><li><strong>Mellemrum foran et punkt rykker det længere ind</strong> (en tabulator tæller som fire mellemrum), så indlejrede lister vises indlejret. Indlejrede punkttegn skifter fra • til ◦ til ▪.
+</li><li>Brug <strong>Indryk</strong> / <strong>Formindsk indrykning</strong> i <a href="#formateringslinjen">formateringslinjen</a> til at ændre niveau for flere linjer på én gang.
+</li></ul>
+<h4 id="tabeller">Tabeller</h4>
+<pre><code class="language-markdown">| Navn | Antal | Note |
+|:-----|------:|:----:|
+| Kaffe | 3 | **god** |
+| Te | 12 | fin |
+| Vand | 20 | altid |</code></pre>
+<figure><img src="images/preview-table.png" alt="En tabel i forhåndsvisningen" loading="lazy"><figcaption>En tabel i forhåndsvisningen</figcaption></figure>
+<ul><li>Kolonnerne står på linje, med streger mellem rækkerne.
+</li><li><code>:---</code>, <code>:---:</code> og <code>---:</code> justerer en kolonne til venstre, midten eller højre.
+</li><li>En tom overskriftsrække (<code>|   |   |</code>) skjules.
+</li><li>Lang tekst ombrydes i kolonner på ca. 420 punkter; meget brede tabeller kan rulles sidelæns.
+</li><li>Fed, links, billeder og <code>&lt;br&gt;</code>-linjeskift virker i cellerne.
+</li></ul>
+<h4 id="kodeblokke">Kodeblokke</h4>
+<pre><code class="language-`markdown"></code></pre>
+<p>// Kode beholder sine mellemrum og formateres ikke let hilsen = "Hej" print(hilsen)</p>
+<ul><li class="task open"><span class="checkbox" aria-hidden="true">☐</span> ikke et afkrydsningsfelt inde i kode
+</li></ul>
+<pre><code></code></pre>
+<figure><img src="images/preview-code.png" alt="En kodeblok i forhåndsvisningen" loading="lazy"><figcaption>En kodeblok i forhåndsvisningen</figcaption></figure>
+<p>Alt mellem <code>```</code>-linjer (eller <code>~~~</code>) vises præcis som skrevet, med en skrift med fast bredde på grå baggrund og med sprogets navn i hjørnet. Afkrydsningsfelter og tags i kode tæller ikke som opgaver eller tags.</p>
+<hr>
+<h3 id="links">Links</h3>
+<p>Links i forhåndsvisningen kan pege på websider, andre noter og overskrifter:</p>
+<div class="table"><table><thead><tr><th>Du skriver</th><th>Et klik på det</th></tr></thead>
+<tbody>
+<tr><td><code>[Apple](https://www.apple.com)</code> eller <code>https://www.apple.com</code></td><td>Åbner websiden i din browser</td></tr>
+<tr><td><code>[Todos](Todos/Todos.md)</code> eller <code>[Todos](Todos)</code></td><td>Åbner noten (<code>.md</code> kan udelades)</td></tr>
+<tr><td><code>[Se planen](Projects/Hjemmeside.md#opgaver)</code></td><td>Åbner noten og ruller til overskriften <em>Opgaver</em></td></tr>
+<tr><td><code>[Længere nede](#noter)</code></td><td>Ruller til overskriften <em>Noter</em> i samme fil</td></tr>
+<tr><td><code>[I går](2026-12-02.md)</code></td><td>Åbner den dag</td></tr>
+<tr><td><code>#idé</code></td><td>Søger efter alle steder, tagget bruges (se <a href="#tags">Tags</a>)</td></tr>
+</tbody></table></div>
+<p>Links til andre filer slås først op ved siden af den aktuelle fil og derefter fra dagbogsmappen. Mellemrum i links skrives som <code>%20</code> (<code>[Plan](Min%20plan.md)</code>).</p>
+<hr>
+<h3 id="billeder">Billeder</h3>
+<h4 id="vis-billeder">Vis billeder</h4>
+<p>Billedlinks i din tekst vises i forhåndsvisningen:</p>
+<pre><code class="language-markdown">![Vores tur](2026-11-27%20103250153.png)</code></pre>
+<ul><li>Billeder slås op i <strong>dagbogsmappen</strong>.
+</li><li>Billeder skaleres til editorens bredde (små billeder bliver ikke gjort større).
+</li><li>Mangler en billedfil, står der <strong>Billedet blev ikke fundet</strong> i forhåndsvisningen.
+</li><li>Links til billeder på internettet vises som links, der kan klikkes på (appen henter ikke billeder fra nettet).
+</li></ul>
+<h4 id="indsæt-billeder">Indsæt billeder</h4>
+<p><strong>📱 På iPhone og iPad:</strong> Tryk på <strong>fotoknappen</strong> (🖼+) øverst i editoren, og vælg:</p>
+<ul><li><strong>Fotobibliotek</strong> – vælg et eller flere billeder (op til 10) fra Fotos. De indsættes i den rækkefølge, du valgte dem.
+</li><li><strong>Tag foto</strong> – tag et billede med kameraet (kun på enheder med kamera).
+</li></ul>
+<p>Billederne gemmes som JPEG i dagbogsmappen og bliver gjort mindre (højst 2400 pixels på den længste led), så iCloud ikke fyldes op. Linket indsættes på linjen under markøren – eller sidst på siden, hvis du er i <strong>Vis</strong>.</p>
+<p><strong>🖥 På Mac:</strong> Kopiér et billede, og tryk <strong>⌘V</strong> i editoren:</p>
+<ul><li><strong>Skærmbilleder og kopierede billeder</strong> (for eksempel fra en browser) gemmes som PNG-filer.
+</li><li><strong>Billedfiler kopieret i Finder</strong> kopieres ind i dagbogsmappen og beholder deres filtype.
+</li><li><strong>Billeder, der allerede ligger i dagbogsmappen</strong>, linkes bare – de kopieres ikke igen.
+</li></ul>
+<p>Nye billeder navngives efter det øjeblik, de indsættes, <code>yyyy-MM-dd HHmmssSSS</code> (dato, derefter timer, minutter, sekunder og millisekunder), for eksempel <code>2026-11-27 103250153.png</code>. Et link til billedet indsættes, hvor markøren står.</p>
+<p>Indeholder udklipsholderen tekst, indsætter <strong>⌘V</strong> teksten som normalt.</p>
+<hr>
+<h3 id="eksport-pdf-webside-og-odt">Eksport: PDF, webside og ODT</h3>
+<blockquote><p>🖥 <strong>Kun på Mac</strong></p></blockquote>
+<p>Klik på <strong>Eksporter</strong>-knappen (siden med en pil, øverst til højre i editoren), og vælg, hvad du vil lave ud fra den åbne dag eller note:</p>
+<figure><img src="images/export.png" alt="Eksportmenuen" loading="lazy"><figcaption>Eksportmenuen</figcaption></figure>
+<div class="table"><table><thead><tr><th>Valg</th><th>Hvad du får</th></tr></thead>
+<tbody>
+<tr><td><strong>PDF…</strong></td><td>En PDF-fil med A4-sider, der ligner forhåndsvisningen. God til udskrift eller til at sende til nogen.</td></tr>
+<tr><td><strong>Webside (HTML + CSS)…</strong></td><td>En mappe med <code>index.html</code>, <code>style.css</code> og de billeder, siden bruger – klar til at lægge på et website.</td></tr>
+<tr><td><strong>OpenDocument-tekst (.odt)…</strong></td><td>Et tekstdokument, der kan åbnes og redigeres i LibreOffice, Pages og Word, med overskrifter, lister, tabeller og billeder.</td></tr>
+</tbody></table></div>
+<p>Appen spørger, hvor den skal gemmes, og foreslår dagens dato eller notens navn som navn. Tekst, du endnu ikke har gemt, kommer med.</p>
+<h4 id="pdf">PDF</h4>
+<ul><li>Titlen står øverst, efterfulgt af teksten, formateret som i <a href="#forhåndsvisning-og-markdown">forhåndsvisningen</a>: overskrifter, lister, opgaver, citater, tabeller, kodeblokke og billeder.
+</li><li>PDF'en er altid lys (sort tekst på hvidt), også selvom din Mac bruger mørk tilstand.
+</li><li>Teksten i PDF'en kan markeres og søges i.
+</li><li>Lange indlæg fortsætter over flere sider. En tekstlinje eller et billede kan blive delt mellem to sider.
+</li></ul>
+<h4 id="webside">Webside</h4>
+<p>Mappen indeholder alt, hvad siden har brug for:</p>
+<div class="table"><table><thead><tr><th>Fil</th><th>Hvad det er</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>Siden: titlen og derefter din tekst</td></tr>
+<tr><td><code>style.css</code></td><td>Udseendet – et rent, letlæseligt layout. Det følger læserens lyse eller mørke tilstand. Redigér den for at ændre skrifter og farver.</td></tr>
+<tr><td>Billeder</td><td>De billeder, siden viser, kopieret med de samme mappenavne som i din dagbog, så de vises på siden</td></tr>
+</tbody></table></div>
+<ul><li>Åbn <code>index.html</code> i en browser for at se siden, eller læg mappen op på et webhotel.
+</li><li>Alt, hvad forhåndsvisningen viser, kommer med: overskrifter, lister (også indlejrede og nummererede), opgaver med deres status (☐ åben, ◐ i gang, ☑ klaret, ☒ annulleret), citater, skillelinjer, tabeller, kodeblokke, billeder, fed, kursiv, <del>gennemstregning</del>, <code>==fremhævninger==</code>, <code>&lt;u&gt;understregning&lt;/u&gt;</code> og links.
+</li><li>Der kan linkes til overskrifter, ligesom i appen: <code>index.html#notes</code>.
+</li><li>Links til andre noter ændres, så de peger på deres websider: <code>[Plan](Plan.md#tasks)</code> bliver til et link til <code>Plan.html#tasks</code>. Eksporterer du flere noter til samme sted (og navngiver siderne efter noterne), linker de til hinanden.
+</li><li>Tags som <code>#idé</code> vises i farve, men er ikke links.
+</li><li>Billeder fra internettet vises på siden. Billeder uden for dagbogsmappen kopieres ikke og udelades.
+</li></ul>
+<hr>
+<h3 id="opgaver-og-påmindelser">Opgaver og påmindelser</h3>
+<h4 id="sådan-skriver-du-dem">Sådan skriver du dem</h4>
+<p>En <strong>opgave</strong> er en linje med et afkrydsningsfelt:</p>
+<pre><code class="language-markdown">- [ ] Køb mælk
+- [x] Vask tøj</code></pre>
+<p>En <strong>påmindelse</strong> er en linje med et afkrydsningsfelt og en dato og et tidspunkt i dette format:</p>
+<pre><code class="language-markdown">- [ ] Tandlæge (@2026-12-08 09:30)</code></pre>
+<p>I forhåndsvisningen vises tidspunktet med et ur: <strong>Tandlæge ⏰ 2026-12-08 09:30</strong>, og du får en <a href="#notifikationer-for-påmindelser">notifikation</a> på det tidspunkt.</p>
+<h4 id="tidsrum--en-periode">Tidsrum – en periode</h4>
+<p>Et <strong>tidsrum</strong> er en påmindelse med en start og en slutning. Skriv begge tidspunkter med en tankestreg (eller <code>til</code>) imellem:</p>
+<pre><code class="language-markdown">- [ ] Kursus (@2026-12-10 09:00 - 11:30)
+- [ ] Konference (@2026-12-10 09:00 - 2026-12-12 17:00)
+- [ ] Juleferie (@2026-12-22 - 2027-01-02)
+- [ ] Møde (@2026-12-11 13:00 til 15:00)</code></pre>
+<div class="table"><table><thead><tr><th>Du skriver</th><th>Betydning</th></tr></thead>
+<tbody>
+<tr><td><code>(@2026-12-10 09:00 - 11:30)</code></td><td>Samme dag, fra 09:00 til 11:30</td></tr>
+<tr><td><code>(@2026-12-10 09:00 - 2026-12-12 17:00)</code></td><td>Over flere dage</td></tr>
+<tr><td><code>(@2026-12-22 - 2027-01-02)</code></td><td>Hele dage, begge dage medregnet</td></tr>
+</tbody></table></div>
+<ul><li>Et tidsrum står under <strong>Påmindelser</strong> med ⏳ og sin start og slutning, f.eks. <em>⏳ 10. dec. 2026, 09.00 – 11.30</em>. I forhåndsvisningen vises det som <strong>⏳ 2026-12-10 09:00 – 11:30</strong>.
+</li><li><strong>Kalenderen</strong> markerer alle de dage, tidsrummet dækker.
+</li><li><strong>🔔 Klokken</strong> i værktøjslinjen viser det på alle de dage, det dækker.
+</li><li>Du får en <strong>notifikation</strong>, når det begynder (for hele dage: kl. 08:00 på første dag).
+</li><li>Det er først <strong>overskredet</strong>, når slutningen er passeret, uden at det er krydset af.
+</li><li>Det kan <strong>gentages</strong>: <code>(@2026-12-10 09:00 - 10:00) 🔁 every week</code> flytter både start og slutning frem.
+</li><li>Slutningen skal ligge efter starten; ellers behandles linjen som en almindelig opgave.
+</li></ul>
+<figure><img src="images/preview-tasks.png" alt="Opgaver i forhåndsvisningen" loading="lazy"><figcaption>Opgaver i forhåndsvisningen</figcaption></figure>
+<h4 id="sæt-flueben">Sæt flueben</h4>
+<p>Du kan sætte flueben flere steder – de holdes altid i trit med hinanden:</p>
+<ul><li>i <strong>Rediger</strong>, ved selv at ændre <code>[ ]</code> til <code>[x]</code>,
+</li><li>i <strong>Vis</strong>, ved at klikke (📱 trykke) på feltet,
+</li><li>i listerne <strong>Påmindelser / Opgaver</strong> og i <strong>projektpanelet</strong>, ved at klikke på feltet.
+</li></ul>
+<p>En ændring ét sted vises med det samme de andre steder og gemmes i filen.</p>
+<h4 id="listerne-påmindelser-og-opgaver">Listerne Påmindelser og Opgaver</h4>
+<figure><img src="images/tasks.png" alt="Listerne Påmindelser og Opgaver" loading="lazy"><figcaption>Listerne Påmindelser og Opgaver</figcaption></figure>
+<p>Under kalenderen samles alle afkrydsningspunkter fra dine filer i to lister:</p>
+<ul><li><strong>Påmindelser</strong> – punkter med dato og tidspunkt, de nærmeste først. En påmindelse, hvis tidspunkt er passeret, uden at den er krydset af, vises med rødt.
+</li><li><strong>Opgaver</strong> – alle andre punkter, grupperet efter forfaldsdato (se nedenfor).
+</li></ul>
+<p>Listen <strong>Opgaver</strong> er grupperet sådan, med højeste prioritet først i hver gruppe:</p>
+<div class="table"><table><thead><tr><th>Gruppe</th><th>Opgaver</th></tr></thead>
+<tbody>
+<tr><td><strong>Overskredet</strong> (rød)</td><td>Åbne opgaver, der forfaldt før i dag</td></tr>
+<tr><td><strong>I dag</strong></td><td>Forfalder i dag</td></tr>
+<tr><td><strong>Denne uge</strong></td><td>Forfalder senere i denne uge (til og med søndag)</td></tr>
+<tr><td><strong>Senere</strong></td><td>Forfalder efter denne uge</td></tr>
+<tr><td><strong>Tidligere</strong></td><td>Klarede opgaver, der forfaldt før i dag</td></tr>
+<tr><td><strong>Ingen forfaldsdato</strong></td><td>Opgaver uden forfaldsdato, i den rækkefølge de er skrevet (dagbogsindlæg ældste først, derefter noter)</td></tr>
+</tbody></table></div>
+<p>Under hvert punkt ser du dets forfaldsdato eller påmindelsestidspunkt, 🔁 hvis det gentages, ☑ 1/2 hvis det har delopgaver, 💼 dets projekt, og den dag eller note, det står i.</p>
+<ul><li><strong>Klik på afkrydsningsfeltet</strong> for at sætte eller fjerne fluebenet.
+</li><li><strong>Klik på teksten</strong> for at åbne den dag eller note, hvor den står.
+</li><li><strong>Højreklik</strong> (📱 hold fingeren på punktet) for at markere det <em>Åben</em>, <em>I gang</em>, <em>Udført</em> eller <em>Annulleret</em>.
+</li><li><strong>Filterknap</strong> (≡ til højre for hver listes titel): når den er udfyldt, skjules klarede og annullerede punkter. Hver liste har sit eget filter, og appen husker dit valg.
+</li><li><strong>Projektknap</strong> (💼 i titlen på Opgaver): vis kun opgaverne i ét projekt, eller dem uden projekt.
+</li></ul>
+<p>Punkterne samles fra:</p>
+<ul><li>alle <strong>dagbogsindlæg</strong> (<code>yyyy-MM-dd.md</code> i dagbogsmappen) og
+</li><li>alle <strong>noter i undermapper</strong> (for eksempel <code>Todos/Todos.md</code> eller <code>Projects/Hjemmeside.md</code>).
+</li></ul>
+<p>Noter direkte i dagbogsmappen (ikke i en undermappe) kommer ikke med, og det gør skabelonerne i mappen <code>Templates</code> heller ikke. Tomme afkrydsningsfelter (<code>- [ ]</code> uden tekst) vises ikke.</p>
+<hr>
+<h3 id="forfaldsdatoer-prioriteter-og-status">Forfaldsdatoer, prioriteter og status</h3>
+<p>En opgavelinje kan indeholde flere oplysninger. Det hele er almindelig tekst i samme format som Obsidian-pluginet Tasks, så det virker også der:</p>
+<pre><code class="language-markdown">- [ ] Bestil togbilletter (@2026-12-05)
+- [ ] Køb fødselsdagsgave til Anna 📅 2026-12-03 ⏫
+- [/] Design forsiden due:2026-12-04 !high
+- [-] Webshop</code></pre>
+<div class="table"><table><thead><tr><th>Du skriver</th><th>Betydning</th></tr></thead>
+<tbody>
+<tr><td><code>[ ]</code> / <code>[/]</code> / <code>[x]</code> / <code>[-]</code></td><td>Status: åben / i gang / klaret / annulleret</td></tr>
+<tr><td><code>(@2026-12-05)</code>, <code>📅 2026-12-05</code> eller <code>due:2026-12-05</code></td><td>Forfaldsdato: den dag, opgaven skal være klaret. <code>(@2026-12-05)</code> er påmindelsesformatet uden tidspunkt – med tidspunkt, <code>(@2026-12-05 09:30)</code>, er det en påmindelse</td></tr>
+<tr><td><code>🔺</code> <code>⏫</code> <code>🔼</code> <code>🔽</code> <code>⏬</code></td><td>Prioritet: højeste, høj, middel, lav, laveste</td></tr>
+<tr><td><code>!highest</code> <code>!high</code> <code>!medium</code> <code>!low</code> <code>!lowest</code></td><td>De samme prioriteter, uden emoji</td></tr>
+<tr><td><code>#project/Hjemmeside</code> (eller <code>#projekt/Hjemmeside</code>)</td><td>Opgaven hører til projektet <em>Hjemmeside</em> (se <a href="#projekter">Projekter</a>)</td></tr>
+</tbody></table></div>
+<ul><li><strong>Status:</strong> et klik på et afkrydsningsfelt skifter mellem åben og klaret. Højreklik (📱 hold fingeren) på en opgave i listerne for at markere den <em>I gang</em> (orange) eller <em>Annulleret</em> (✕, overstreget). Annullerede opgaver tæller ikke med i et projekts fremskridt.
+</li><li><strong>Overskredet:</strong> en opgave er overskredet, når den er åben eller i gang, og dens forfaldsdato ligger før i dag, eller dens påmindelsestidspunkt er passeret. Overskredne datoer vises med rødt.
+</li><li>I forhåndsvisningen vises <code>due:</code>- og <code>(@…)</code>-datoer som 📅, og <code>!high</code> osv. som deres emoji.
+</li></ul>
+<hr>
+<h3 id="delopgaver">Delopgaver</h3>
+<p>Afkrydsningsfelter, der er rykket ind under en opgave, er dens delopgaver:</p>
+<pre><code class="language-markdown">- [ ] Design forsiden #project/Hjemmeside
+    - [x] Vælg farver
+    - [ ] Tegn menuen</code></pre>
+<ul><li>Opgaven viser, hvor mange af dens delopgaver der er klaret (<strong>☑ 1/2</strong>), i listerne og i forhåndsvisningen. Delopgavers delopgaver tæller også med; annullerede gør ikke.
+</li><li>Hver delopgave viser <strong>↳</strong> og den opgave, den hører til, i listerne.
+</li><li>Delopgaver hører til deres opgaves projekt, medmindre de har deres eget projekttag.
+</li><li>Brug <strong>Indryk</strong> i <a href="#formateringslinjen">formateringslinjen</a> til at gøre opgaver til delopgaver.
+</li></ul>
+<hr>
+<h3 id="gentagne-opgaver">Gentagne opgaver</h3>
+<p>Tilføj en gentagelsesregel et vilkårligt sted i opgavelinjen:</p>
+<div class="table"><table><thead><tr><th>Gentagelse</th><th>Med emoji</th><th>Uden emoji</th></tr></thead>
+<tbody>
+<tr><td>Hver dag</td><td><code>🔁 every day</code> eller <code>🔁 daily</code></td><td><code>repeat:daily</code></td></tr>
+<tr><td>Hver uge</td><td><code>🔁 every week</code> eller <code>🔁 weekly</code></td><td><code>repeat:weekly</code></td></tr>
+<tr><td>Hver måned</td><td><code>🔁 every month</code> eller <code>🔁 monthly</code></td><td><code>repeat:monthly</code></td></tr>
+<tr><td>Hvert år</td><td><code>🔁 every year</code> eller <code>🔁 yearly</code></td><td><code>repeat:yearly</code></td></tr>
+<tr><td>Hver <em>n</em>. dag, uge, måned eller år</td><td><code>🔁 every 2 weeks</code></td><td><code>repeat:every 3 days</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-markdown">- [ ] Vand blomsterne 🔁 every week (@2026-12-06)
+- [ ] Betal husleje repeat:monthly due:2026-12-01
+- [ ] Morgenmøde (@2026-12-04 09:00) repeat:daily</code></pre>
+<p>Når du krydser en gentagen opgave af – i listerne, projektpanelet eller forhåndsvisningen – tilføjes en ny, åben kopi lige over den:</p>
+<ul><li>dens <strong>forfaldsdato</strong> rykker én gentagelse frem: <code>(@2026-12-06)</code> → <code>(@2026-12-13)</code>,
+</li><li>dens <strong>påmindelsestidspunkt</strong> rykker også: <code>(@2026-12-04 09:00)</code> → <code>(@2026-12-05 09:00)</code>,
+</li><li>en gentagen opgave <strong>uden dato</strong> får en forfaldsdato én gentagelse fra i dag.
+</li></ul>
+<p>Bemærk: skriv <code>repeat:weekly</code> uden mellemrum efter kolon. Skriver du selv <code>[x]</code> i editoren, oprettes den næste kopi ikke – klik i stedet på afkrydsningsfeltet.</p>
+<hr>
+<h3 id="projekter">Projekter</h3>
+<p>Et projekt samler opgaver fra alle dine dagbogsindlæg og noter. En opgave hører til et projekt via:</p>
+<ol><li>et <code>#project/…</code>-tag på opgavelinjen, ellers
+</li><li>et <code>#project/…</code>-tag et vilkårligt sted i noten (så ét tag øverst i en note lægger alle dens opgaver i det projekt), ellers
+</li><li>notens mappe – opgaver i <code>Kunder/Acme.md</code> hører til projektet <em>Kunder</em>.
+</li></ol>
+<p>Opgaver i dagbogsindlæg hører kun til et projekt, hvis deres egen linje (eller den opgave, de er delopgave af) har et projekttag.</p>
+<h4 id="projektpanelet">Projektpanelet</h4>
+<p>Klik på <strong>dokumentmappen</strong> 💼 i ikonstriben:</p>
+<figure><img src="images/projects.png" alt="Projektpanelet" loading="lazy"><figcaption>Projektpanelet</figcaption></figure>
+<p>Hvert projekt viser en fremskridtslinje (rød når noget er overskredet), hvor mange opgaver der er klaret, hvor mange der er overskredet, og den næste forfaldsdato. Projekter med opgaver tilbage kommer først.</p>
+<p>Klik på et projekt for at se alle dets opgaver:</p>
+<figure><img src="images/project-tasks.png" alt="Et projekts opgaver" loading="lazy"><figcaption>Et projekts opgaver</figcaption></figure>
+<ul><li>Opgaverne er grupperet som <strong>Overskredet</strong> (rød), <strong>I gang</strong>, <strong>Åben</strong>, <strong>Udført</strong> og <strong>Annulleret</strong>; åbne opgaver med højeste prioritet og tidligste dato kommer først.
+</li><li>Klik på et afkrydsningsfelt for at krydse en opgave af, højreklik (📱 hold fingeren) for de andre statusser, og klik på teksten for at åbne, hvor den står.
+</li><li><strong>Filterknappen</strong> skjuler klarede og annullerede opgaver; <strong>‹</strong> går tilbage til listen over projekter.
+</li></ul>
+<h4 id="et-nyt-projekt">Et nyt projekt</h4>
+<p>Klik på <strong>＋</strong> i projektpanelet, og skriv et navn. Der oprettes en note i mappen <strong>Projects</strong> ud fra <a href="#skabeloner">skabelonen</a> <em>Project</em> – med afsnittene <em>Goal</em>, <em>Tasks</em>, <em>Notes</em> og <em>Log</em> og projekttagget – og den åbnes, klar til at blive udfyldt.</p>
+<hr>
+<h3 id="tidslinjen">Tidslinjen</h3>
+<p>Klik på <strong>📊</strong> nederst i ikonstriben for at se dine projekter, påmindelser og tidsrum på en tidslinje (et Gantt-diagram), grupperet efter projekt:</p>
+<figure><img src="images/timeline.png" alt="Tidslinjen på Mac" loading="lazy"><figcaption>Tidslinjen på Mac</figcaption></figure>
+<ul><li><strong>Tidsrum</strong> er bjælker fra start til slut, <strong>påmindelser</strong> er ◆, og <strong>opgaver med forfaldsdato</strong> er ◇. Hvert projekt har en grå linje over hele sin periode. Den røde lodrette streg er i dag.
+</li><li><strong>Flyt et punkt:</strong> træk i en bjælke eller et ◆ for at flytte det til en anden dag; træk i en bjælkes ende for at ændre start eller slut. Datoen rettes i filen.
+</li><li><strong>Klik</strong> (📱 tryk) på et punkt for at åbne, hvor det står. <strong>Højreklik</strong> (📱 hold fingeren) for at ændre status.
+</li><li><strong>Skjul udførte</strong> skjuler klarede og annullerede punkter. <strong>I dag</strong> går til i dag, og <strong>Vis alt</strong> zoomer, så alt kan ses.
+</li><li>Klik på pilen ved et projekt for at folde det sammen. <strong>✕</strong> (eller <strong>Esc</strong> på Mac) går tilbage til dagbogen.
+</li></ul>
+<p><strong>Zoom og rul:</strong></p>
+<div class="table"><table><thead><tr><th></th><th>🖥 Mac</th><th>📱 iPhone og iPad</th></tr></thead>
+<tbody>
+<tr><td>Zoom</td><td><strong>－ / ＋</strong>, <strong>⌘</strong> + rul, eller knib på pegefladen</td><td><strong>－ / ＋</strong>, eller knib med to fingre</td></tr>
+<tr><td>Rul i tid</td><td>Rul sidelæns, eller træk i baggrunden</td><td>Stryg sidelæns</td></tr>
+</tbody></table></div>
+<hr>
+<h3 id="notifikationer-for-påmindelser">Notifikationer for påmindelser</h3>
+<p>Appen viser en notifikation på tidspunktet for hver åben påmindelse, f.eks. <code>(@2026-12-08 09:30)</code>. Første gang spørger systemet, om appen må sende notifikationer (det kan du ændre senere under <strong>Systemindstillinger › Notifikationer</strong> på Mac eller <strong>Indstillinger › Notifikationer</strong> på iPhone og iPad).</p>
+<ul><li>Klik på notifikationen for at åbne det indlæg eller den note, påmindelsen står i.
+</li><li>Afkrydsede påmindelser giver ingen notifikation.
+</li><li>Notifikationer vises også, når appen ikke kører. Påmindelser, der er tilføjet eller ændret i andre apps, kommer med, næste gang du åbner appen.
+</li></ul>
+<hr>
+<h3 id="skabeloner">Skabeloner</h3>
+<p>Skabeloner er Markdown-filer i mappen <strong>Templates</strong> i din dagbog. Disse er indbygget:</p>
+<ul><li><strong>Daily</strong> – til et dagbogsindlæg: dagen som overskrift, <em>Today's focus</em> og <em>Notes</em>.
+</li><li><strong>Project</strong> – til en ny projektnote: <em>Goal</em>, <em>Tasks</em>, <em>Notes</em> og <em>Log</em>, med dens <code>#project/…</code>-tag.
+</li><li><strong>Weekly Review</strong> og <strong>Monthly Review</strong> – refleksionsspørgsmål til <a href="#ugentlige-og-månedlige-evalueringer">evalueringsnoter</a>.
+</li></ul>
+<p><strong>Brug en skabelon:</strong> klik på <strong>Indsæt skabelon</strong> (📄+) øverst i editoren, og vælg en skabelon. Den indsættes ved markøren, eller udfylder filen, hvis den er tom. Et tomt dagbogsindlæg viser også knappen <strong>Start med dagsskabelonen</strong>.</p>
+<p><strong>Ret skabelonerne:</strong> vælg <strong>Rediger skabeloner…</strong> i menuen. De indbyggede skabeloner gemmes i mappen Templates (hvis de ikke allerede ligger der), og den daglige åbnes. Redigér dem som enhver anden note. Alle andre <code>.md</code>-filer, du lægger i mappen, kommer også med i menuen.</p>
+<p>Disse pladsholdere udfyldes, når en skabelon bruges (de samme som i Obsidian):</p>
+<div class="table"><table><thead><tr><th>Pladsholder</th><th>Bliver til</th></tr></thead>
+<tbody>
+<tr><td><code>{{date}}</code></td><td>Dagen, f.eks. <code>2026-12-03</code> (indlæggets dag, eller i dag i en note)</td></tr>
+<tr><td><code>{{time}}</code></td><td>Klokken nu, f.eks. <code>14:30</code></td></tr>
+<tr><td><code>{{title}}</code></td><td>Notens navn, eller dagen skrevet ud</td></tr>
+<tr><td><code>{{weekday}}</code></td><td>Ugedagen, f.eks. <code>Torsdag</code></td></tr>
+<tr><td><code>{{week}}</code></td><td>Ugenummeret</td></tr>
+<tr><td><code>{{project}}</code></td><td>Et nyt projekts navn, som det står i dets tag (mellemrum bliver til <code>-</code>)</td></tr>
+<tr><td><code>{{calendar}}</code></td><td>Dagens aftaler fra appen Kalender, én linje hver</td></tr>
+<tr><td><code>{{location}}</code></td><td>Byen, du er i lige nu</td></tr>
+<tr><td><code>{{weather}}</code></td><td>Vejret, hvor du er</td></tr>
+</tbody></table></div>
+<h4 id="kalender-sted-og-vejr">Kalender, sted og vejr</h4>
+<p>De tre sidste pladsholdere henter oplysninger fra Apples apps, når du indsætter skabelonen. Læg dem i din dagsskabelon (<strong>Rediger skabeloner…</strong>), f.eks.:</p>
+<pre><code class="language-markdown"># {{weekday}} {{date}}
+
+## Sted
+{{location}}
+
+## Vejr
+{{weather}}
+
+## Kalender
+{{calendar}}</code></pre>
+<p>Så ser dagen sådan ud, når skabelonen er brugt:</p>
+<figure><img src="images/template-fields.png" alt="En dag lavet ud fra skabelonen, med sted, vejr og kalender" loading="lazy"><figcaption>En dag lavet ud fra skabelonen, med sted, vejr og kalender</figcaption></figure>
+<ul><li><strong><code>{{calendar}}</code></strong> skriver dagens aftaler fra Kalender, heldagsaftaler først: <code>- Hele dagen: Juleaften</code> og <code>- 14.00–15.00 Kaffe med Anna (Café Rosa)</code>. Første gang spørger appen, om den må læse din kalender.
+</li><li><strong><code>{{location}}</code></strong> skriver byen og landet, du er i. Første gang spørger appen, om den må bruge din placering.
+</li><li><strong><code>{{weather}}</code></strong> skriver vejret, hvor du er: for i dag temperaturen nu, vejret og dagens laveste og højeste; for andre dage dagens vejr (fra august 2021 og op til 10 dage frem). Bagest står et link til <strong>Apple Weather</strong>, som Apple kræver.
+</li><li>Det tager et par sekunder at hente oplysningerne. Kan de ikke hentes (ingen tilladelse, intet net), bliver pladsen bare tom.
+</li><li>Sted og vejr er der, hvor du er, når du indsætter skabelonen – også hvis siden er for en anden dag.
+</li><li>Appen spørger kun om lov til kalender og placering, hvis en skabelon bruger pladsholderne. Tilladelserne kan ændres under <strong>Systemindstillinger › Anonymitet og sikkerhed</strong> (Mac) eller <strong>Indstillinger › Anonymitet og sikkerhed</strong> (iPhone og iPad).
+</li></ul>
+<hr>
+<h3 id="tilbageblik-på-denne-dag-evalueringer-og-læsning">Tilbageblik: På denne dag, evalueringer og læsning</h3>
+<h4 id="på-denne-dag">På denne dag</h4>
+<p>Under kalenderen viser <strong>På denne dag</strong>, hvad der hører til den dag, der er valgt i kalenderen:</p>
+<ol><li><strong>Tidsrum</strong>, der står på den dag, tidligste først. Op til fem vises; er der flere, så klik på <strong>Mere</strong> for at se dem alle og <strong>Vis færre</strong> for at folde dem sammen igen.
+</li><li><strong>Påmindelser</strong>, der forfalder den dag.
+</li><li><strong>Tidligere år</strong> – samme dato i tidligere år (den 5. december: 5. december 2025, 2024 og så videre), med hvor mange år siden det var, første linje i dagens indlæg, og de tidsrum (⏳) og påmindelser (⏰), du havde den dag, overstreget hvis de blev klaret. År med kun en påmindelse eller et tidsrum, og uden indlæg, vises også.
+</li></ol>
+<p>Kryds dagens tidsrum og påmindelser af direkte der, højreklik på dem for andre statusser, og klik på deres tekst – eller på et tidligere år eller en af dets påmindelser – for at åbne, hvor det står. Afsnittet er skjult, når dagen ikke har noget af dette.</p>
+<h4 id="ugentlige-og-månedlige-evalueringer">Ugentlige og månedlige evalueringer</h4>
+<p><strong>Klik på et ugenummer</strong> i kalenderen for at se tilbage på ugen, eller <strong>klik på et månedsnavn</strong> for hele måneden. Evalueringen viser:</p>
+<ul><li><strong>Overblik:</strong> hvor mange dage du skrev, hvor mange ord, hvor mange opgaver der blev klaret, og hvor mange der stadig er åbne.
+</li><li><strong>Dage med indlæg:</strong> hver dag med dens første linje og antal ord. Klik på en dag for at åbne den.
+</li><li><strong>Udført</strong> og <strong>Stadig åbne:</strong> opgaverne skrevet i perioden, eller som forfalder i den. Kryds dem af direkte der.
+</li><li><strong>Tags:</strong> de tags, du brugte mest. Klik på et for at søge efter det.
+</li><li><strong>Images:</strong> de billeder, du indsatte i perioden. Klik på et for at åbne det.
+</li></ul>
+<p>Brug <strong>‹</strong> og <strong>›</strong> til at gå til ugen eller måneden før eller efter, og <strong>✕</strong> (eller <strong>Esc</strong>) for at gå tilbage til dagbogen.</p>
+<p><strong>Skriv evaluering</strong> opretter en note til dine refleksioner i mappen <strong>Reviews</strong> – <code>Reviews/2026-W49.md</code> for uge 49, <code>Reviews/2026-12.md</code> for december – ud fra <a href="#skabeloner">skabelonen</a> <em>Weekly Review</em> eller <em>Monthly Review</em> (What went well? What was hard? What did I learn? What do I want to focus on next?), og åbner den. Når noten findes, hedder knappen <strong>Åbn evaluering</strong>. Du kan ændre spørgsmålene med <strong>Rediger skabeloner…</strong>.</p>
+<h4 id="læs-en-uge-en-måned-eller-et-tag">Læs en uge, en måned eller et tag</h4>
+<p>Skift en evaluering fra <strong>Oversigt</strong> til <strong>Læs</strong> for at se alle ugens eller månedens indlæg efter hinanden på én side, som når man læser en dagbog på papir. I panelet <strong>Tags</strong> kan du klikke på <strong>bogen</strong> 📖 ved siden af et tag for at læse alt, hvad der bruger det – dagbogsindlæg ældste først, derefter noter.</p>
+<ul><li>Klik på en dags eller notes navn for at åbne den til redigering.
+</li><li>Afkrydsningsfelter kan krydses af, og links virker som i forhåndsvisningen.
+</li></ul>
+<hr>
+<h3 id="tags">Tags</h3>
+<p>Skriv <code>#</code> efterfulgt af et ord et vilkårligt sted i din tekst for at tagge den: <code>#idé</code>, <code>#Coding-Pirates</code>, <code>#ferie🌴</code>.</p>
+<ul><li>Et tag begynder med <code>#</code> i starten af en linje eller efter et mellemrum, umiddelbart efterfulgt af et bogstav eller tal. Det slutter ved næste mellemrum.
+</li><li>Bogstaver, tal, emoji og tegn som <code>-</code>, <code>_</code> eller <code>/</code> kan alle være en del af et tag – kun mellemrum og <code>#</code> kan ikke.
+</li><li>Derfor er <code># Overskrift</code>, <code>C#</code>, <code>page.html#section</code> og <code>##</code> ikke tags. Tags i kode er heller ikke.
+</li><li>Store og små bogstaver er ligegyldige: <code>#Idé</code> og <code>#idé</code> er det samme tag.
+</li></ul>
+<p>I forhåndsvisningen vises tags i farve. Klik på et for at søge efter alle steder, det bruges.</p>
+<h4 id="tagpanelet">Tagpanelet</h4>
+<p>Klik på <strong>#</strong> i ikonstriben for at se alle dine tags, de mest brugte først, med antallet af filer, der bruger hvert af dem. Klik på et tag for at søge efter det, eller på <strong>bogen</strong> 📖 ved siden af for at <a href="#læs-en-uge-en-måned-eller-et-tag">læse</a> alt med tagget på én side.</p>
+<figure><img src="images/tags.png" alt="Tagpanelet" loading="lazy"><figcaption>Tagpanelet</figcaption></figure>
+<hr>
+<h3 id="søgning">Søgning</h3>
+<p>Skriv i <strong>søgefeltet</strong> øverst til højre, og tryk <strong>Retur</strong>. Alle dine dagbogsindlæg og noter gennemsøges, og resultaterne vises i et panel til højre:</p>
+<figure><img src="images/search.png" alt="Søgeresultater" loading="lazy"><figcaption>Søgeresultater</figcaption></figure>
+<ul><li>Hver fil viser de linjer, der matcher, med søgeteksten fremhævet. Klik på en linje for at åbne filen der.
+</li><li>Store og små bogstaver er ligegyldige.
+</li><li>Søg efter et tag, f.eks. <code>#idé</code>, for kun at finde det tag (ikke ordet <em>idé</em>).
+</li><li>Luk panelet med knappen i dets top, eller med knappen i værktøjslinjen ved siden af søgefeltet.
+</li></ul>
+<hr>
+<h3 id="filpanelet">Filpanelet</h3>
+<figure><img src="images/files.png" alt="Filpanelet" loading="lazy"><figcaption>Filpanelet</figcaption></figure>
+<p>Filpanelet viser alt i din dagbogsmappe <strong>undtagen dagbogsindlæg</strong>:</p>
+<ul><li>📄 <strong>Noter</strong> (<code>.md</code>-filer)
+</li><li>🖼 <strong>Billeder</strong> (PNG, JPEG, HEIC, GIF, TIFF, …)
+</li><li>📑 <strong>PDF'er</strong>
+</li></ul>
+<p>Mapper kommer først, derefter filer, sorteret som i Finder. Klik på pilen ved en mappe for at åbne eller lukke den (📱 tryk på mappen).</p>
+<p>📱 <strong>På iPhone og iPad</strong> åbner et kort tryk en note, og hvis du holder fingeren på den, får du menuen med favorit, omdøb og ny note:</p>
+<figure><img src="images/iphone-files.png" alt="Filpanelet på iPhone" loading="lazy"><figcaption>Filpanelet på iPhone</figcaption></figure>
+<h4 id="favoritter">Favoritter</h4>
+<p>Højreklik (📱 hold fingeren) på en fil, og vælg <strong>Føj til favoritter</strong> for at sætte den fast i listen <strong>Favoritter</strong> øverst i panelet; den får en ★ i listen. <strong>Fjern fra favoritter</strong> fjerner den igen.</p>
+<p>Favoritterne gemmes i dagbogsmappen (i den skjulte fil <code>.dagenes/Favorites.txt</code>), så du har de samme favoritter på Mac, iPhone og iPad, når dagbogen ligger i iCloud Drive.</p>
+<h4 id="åbn-filer">Åbn filer</h4>
+<p>Klik (📱 tryk) på en fil for at åbne den:</p>
+<ul><li><strong>Noter</strong> åbnes i editoren, med <strong>Rediger</strong>/<strong>Vis</strong>, automatisk gemning, afkrydsningsfelter og billeder – præcis som dagbogsindlæg.
+</li><li><strong>Billeder</strong> vises i fuld størrelse.
+</li><li><strong>PDF'er</strong> åbnes i en PDF-fremviser (rul og zoom som normalt).
+</li></ul>
+<p>Klik på en dag i kalenderen (eller et punkt i listerne) for at gå tilbage til din dagbog.</p>
+<h4 id="opret-en-note">Opret en note</h4>
+<ul><li>Klik på <strong>＋</strong> i toppen af panelet for at oprette en note i samme mappe som den valgte fil (eller i dagbogsmappen, hvis intet er valgt).
+</li><li>Eller højreklik (📱 hold fingeren) på en mappe og vælg <strong>Ny note</strong>, eller på en fil og vælg <strong>Ny note i denne mappe</strong>.
+</li></ul>
+<p>Den nye note hedder <strong>Uden navn</strong>, åbnes i editoren, og dens navn er klar til at blive skrevet – skriv et navn, og tryk <strong>Retur</strong>.</p>
+<h4 id="omdøb-en-note">Omdøb en note</h4>
+<ul><li>🖥 Klik på en note, der <strong>allerede er valgt</strong> (med en lille pause, som i Finder), eller
+</li><li>højreklik (📱 hold fingeren) på den og vælg <strong>Omdøb</strong>, eller
+</li><li>klik på <strong>notens titel øverst i editoren</strong>.
+</li></ul>
+<p>Skriv det nye navn (du behøver ikke skrive <code>.md</code>), og tryk <strong>Retur</strong>, eller klik et andet sted. Tryk <strong>Esc</strong> for at fortryde. Er navnet allerede brugt i den mappe, siger appen det og beholder det gamle navn.</p>
+<h4 id="opdatering">Opdatering</h4>
+<p>Tilføjer, fjerner eller redigerer du filer uden for appen (i Finder eller Obsidian), så klik på <strong>↻</strong> for at genindlæse fillisten, opgavelisterne og tags.</p>
+<hr>
+<h3 id="lås-med-face-id-eller-touch-id">Lås med Face ID eller Touch ID</h3>
+<p>Du kan låse dagbogen, så den kun kan åbnes med Face ID, Touch ID eller din kode (adgangskoden på Mac):</p>
+<figure><img src="images/lock-screen.png" alt="Låseskærmen på iPhone" loading="lazy"><figcaption>Låseskærmen på iPhone</figcaption></figure>
+<p><strong>Slå låsen til:</strong></p>
+<div class="table"><table><thead><tr><th>🖥 Mac</th><th>📱 iPhone</th><th>📱 iPad</th></tr></thead>
+<tbody>
+<tr><td>Menuen <strong>Dagenes › Lås med Touch ID</strong></td><td><strong>⋯ › Lås med Face ID</strong></td><td>Låseknappen 🔒 i værktøjslinjen › <strong>Lås med Face ID</strong></td></tr>
+</tbody></table></div>
+<p>Appen beder om Face ID eller Touch ID, både når du slår låsen til og fra, så ingen kan slå den fra bare ved at have din telefon i hånden.</p>
+<p><strong>Hvornår låses den?</strong></p>
+<ul><li>Altid når appen starter.
+</li><li>📱 På iPhone og iPad: så snart du forlader appen. Billedet i appvælgeren viser kun en bog, ikke din dagbog.
+</li><li>🖥 På Mac: når du kommer tilbage efter at have været væk i 5 minutter eller mere (en anden app foran, eller Mac'en har sovet).
+</li><li>Med det samme, når du vælger <strong>Lås nu</strong> (🖥 <strong>⌃⌘L</strong>).
+</li></ul>
+<p>Når du kommer tilbage til appen, bliver du bedt om Face ID med det samme. Annullerer du, så tryk på <strong>Lås op med Face ID</strong>, når du er klar.</p>
+<p>Mens låsen er slået til, kan Siri stadig skrive i dagens side, men læser kun dine planer op på en ulåst iPhone. <a href="#spotlight">Spotlight</a> viser kun sidernes titler, ikke teksten.</p>
+<hr>
+<h3 id="widget-siri-og-spotlight">Widget, Siri og Spotlight</h3>
+<h4 id="widget">Widget</h4>
+<p>Dagenes har en widget, <strong>I dag i Dagenes</strong>, der viser dagens påmindelser, tidsrum og opgaver og de næste dage med noget planlagt:</p>
+<figure><img src="images/widget.png" alt="Widgeten i mellem størrelse" loading="lazy"><figcaption>Widgeten i mellem størrelse</figcaption></figure>
+<ul><li><strong>📱 iPhone og iPad:</strong> Hold fingeren på hjemmeskærmen, tryk på <strong>Rediger › Tilføj widget</strong>, og vælg <strong>Dagenes</strong>. Den findes i lille, mellem og stor størrelse, og på låseskærmen.
+</li><li><strong>🖥 Mac:</strong> Højreklik på skrivebordet, vælg <strong>Rediger widgets</strong>, og træk Dagenes ud.
+</li><li>Påmindelser, der er passeret, forsvinder af sig selv; tidsrum bliver stående, til de er slut. Overskredne opgaver står med rødt under i dag.
+</li><li>Widgeten opdateres, når du ændrer noget i appen. Har du ændret noget på en anden enhed, kommer det med, næste gang du åbner appen.
+</li><li>Vælger du at skjule følsomme oplysninger på låseskærmen, vises titlerne ikke der.
+</li></ul>
+<h4 id="siri-og-genveje">Siri og Genveje</h4>
+<p>Sig til Siri (på dansk, eller på engelsk hvis Siri bruger engelsk):</p>
+<div class="table"><table><thead><tr><th>Sig</th><th>Hvad der sker</th></tr></thead>
+<tbody>
+<tr><td><em>"Skriv i min dagbog i Dagenes"</em></td><td>Siri spørger, hvad du vil skrive, og sætter det ind sidst på dagens side</td></tr>
+<tr><td><em>"Ny opgave i Dagenes"</em></td><td>Tilføjer en opgave <code>- [ ] …</code> sidst på dagens side</td></tr>
+<tr><td><em>"Hvad har jeg i dag i Dagenes"</em></td><td>Siri læser dagens påmindelser, tidsrum og opgaver op (kun på en ulåst iPhone)</td></tr>
+<tr><td><em>"Vis dagens side i Dagenes"</em></td><td>Åbner appen på dagens side</td></tr>
+</tbody></table></div>
+<p>De samme handlinger findes i appen <strong>Genveje</strong>, så du kan bruge dem i dine egne genveje eller lægge dem på Handlingsknappen (📱 iPhone).</p>
+<h4 id="spotlight">Spotlight</h4>
+<p>Dine dagssider og noter kan findes i systemsøgningen: <strong>Spotlight</strong> på Mac (<strong>⌘-mellemrum</strong>) og søgning på iPhone og iPad (stryg ned på hjemmeskærmen).</p>
+<ul><li>Søg efter en notes navn eller en dag ("3. december 2026"), og vælg resultatet for at åbne siden i Dagenes.
+</li><li>Appen gør siderne søgbare i baggrunden, efter dagbogsmappen er læst. Kun ændrede sider bliver læst igen.
+</li><li>Skabelonerne kommer ikke med.
+</li><li>Er dagbogen <a href="#lås-med-face-id-eller-touch-id">låst</a>, kommer kun sidernes titler med i søgningen, ikke deres tekst.
+</li></ul>
+<hr>
+<h3 id="tastaturgenveje">Tastaturgenveje</h3>
+<blockquote><p>🖥 <strong>Kun på Mac</strong> (og på en iPad med tastatur virker de almindelige genveje som <strong>⌘C</strong>, <strong>⌘V</strong> og <strong>⌘Z</strong>).</p></blockquote>
+<div class="table"><table><thead><tr><th>Genvej</th><th>Hvad den gør</th></tr></thead>
+<tbody>
+<tr><td><strong>⌘[</strong> / <strong>⌘]</strong></td><td>Tilbage / frem gennem de dage og noter, du har åbnet</td></tr>
+<tr><td><strong>⇧⌘T</strong></td><td>Gå til i dag</td></tr>
+<tr><td><strong>⌘C</strong></td><td>Kopierer markeringen. <strong>Uden markering kopieres hele den aktuelle linje.</strong></td></tr>
+<tr><td><strong>⌘X</strong></td><td>Klipper markeringen. <strong>Uden markering klippes hele den aktuelle linje.</strong></td></tr>
+<tr><td><strong>⌘V</strong></td><td>Indsætter tekst – eller, hvis udklipsholderen indeholder et billede, gemmer billedet og indsætter et link til det.</td></tr>
+<tr><td><strong>⌥⇧⌘V</strong></td><td>Indsæt og tilpas stil</td></tr>
+<tr><td><strong>⌘Z</strong> / <strong>⇧⌘Z</strong></td><td>Fortryd / gentag (også formatering, indrykning, en klippet linje eller et indsat billedlink)</td></tr>
+<tr><td><strong>⌘A</strong></td><td>Vælg alt</td></tr>
+<tr><td><strong>⌘;</strong> / <strong>⌘:</strong></td><td>Kontrollér dokumentets stavning nu / vis vinduet Stavning og grammatik</td></tr>
+<tr><td><strong>⌃⌘L</strong></td><td>Lås dagbogen nu (når <a href="#lås-med-face-id-eller-touch-id">låsen</a> er slået til)</td></tr>
+<tr><td><strong>Retur</strong> i søgefeltet</td><td>Søg i alle filer</td></tr>
+</tbody></table></div>
+<p>En kopieret eller klippet linje indeholder sit linjeskift, så når du indsætter den, indsættes en hel linje – <strong>⌘C</strong> og derefter <strong>⌘V</strong> er en hurtig måde at kopiere en linje på.</p>
+<p>I filpanelets omdøbningsfelt: <strong>Retur</strong> omdøber, <strong>Esc</strong> fortryder.</p>
+<hr>
+<h3 id="sådan-gemmes-dine-filer">Sådan gemmes dine filer</h3>
+<p>Alle filer ligger i den dagbogsmappe, du har valgt:</p>
+<div class="table"><table><thead><tr><th>Fil</th><th>Hvad det er</th></tr></thead>
+<tbody>
+<tr><td><code>2026-12-03.md</code></td><td>Dagbogsindlægget for 3. december 2026 (én fil pr. dag, direkte i dagbogsmappen)</td></tr>
+<tr><td><code>Some note.md</code>, <code>Todos/Todos.md</code></td><td>Noter – alle andre Markdown-filer, i mappen eller i undermapper</td></tr>
+<tr><td><code>Projects/Hjemmeside.md</code></td><td>En projektnote oprettet med <strong>＋</strong> i projektpanelet</td></tr>
+<tr><td><code>Templates/Daily.md</code>, <code>Templates/Project.md</code>, …</td><td>Dine skabeloner (efter <strong>Rediger skabeloner…</strong>)</td></tr>
+<tr><td><code>Reviews/2026-W49.md</code>, <code>Reviews/2026-12.md</code></td><td>Ugentlige og månedlige evalueringsnoter</td></tr>
+<tr><td><code>2026-12-03 103250153.png</code></td><td>Et billede indsat i appen (fra iPhone: <code>.jpg</code>)</td></tr>
+<tr><td><code>.dagenes/Favorites.txt</code></td><td>Dine favoritter (skjult mappe)</td></tr>
+<tr><td>Andre billeder og PDF'er</td><td>Vises i filpanelet</td></tr>
+</tbody></table></div>
+<ul><li>Filerne er almindelig UTF-8-tekst, så de virker i andre Markdown-apps. Opgaveformatet er kompatibelt med Obsidian-pluginet Tasks.
+</li><li>Appen ændrer kun en fil, når du redigerer den, krydser af eller ændrer en opgaves status, indsætter et billede, eller opretter eller omdøber en note.
+</li><li>Dagbogsindlæg i undermapper behandles ikke som dagbogsindlæg – de er noter.
+</li></ul>
+<h4 id="icloud-og-flere-enheder">iCloud og flere enheder</h4>
+<ul><li>Filer, der kun ligger i iCloud, hentes automatisk, når appen skal bruge dem. Første gang kan det tage lidt tid med en stor dagbog; appen viser, hvor langt den er.
+</li><li>Har du skrevet i den <strong>samme side på to enheder på samme tid</strong>, fletter appen ændringerne. Er de samme linjer ændret forskelligt, beholdes begge udgaver i filen, markeret med ⚠️ (<strong>▼ This device</strong> / <strong>▼ Other device</strong>), og appen siger det. Behold den udgave, du vil have, og slet resten – intet går tabt.
+</li></ul>
+<hr>
+<h3 id="tips-og-fejlfinding">Tips og fejlfinding</h3>
+<p><strong>Appen beder om mappen igen / viser "Ingen dagbogsmappe".</strong> Klik på <strong>Vælg mappe…</strong>, og vælg din dagbogsmappe igen. Det kan ske, hvis mappen er blevet flyttet eller omdøbt.</p>
+<p><strong>Jeg har redigeret filer i en anden app og kan ikke se ændringerne.</strong> Klik på <strong>↻</strong> i filpanelet. Den åbne dag eller note genindlæses, når du skifter til en anden dag og tilbage.</p>
+<p><strong>Et dagbogsindlæg er forsvundet.</strong> Dagbogsindlæg fjernes, når al deres tekst slettes. Skete det ved en fejl, så brug <strong>⌘Z</strong> med det samme, eller hent filen fra en sikkerhedskopi (f.eks. Time Machine).</p>
+<p><strong>En påmindelse vises ikke i listen Påmindelser.</strong> Tjek formatet: det skal være <code>(@ÅÅÅÅ-MM-DD TT:mm)</code> på en linje med et afkrydsningsfelt, f.eks. <code>- [ ] Tandlæge (@2026-12-08 09:30)</code>. Uden tidspunktet, <code>(@2026-12-08)</code>, er det en forfaldsdato, og opgaven står under Opgaver.</p>
+<p><strong>En opgave vises ikke i et projekt.</strong> Tjek, at tagget er skrevet <code>#project/Navn</code> uden mellemrum, og at opgaven står i et dagbogsindlæg eller i en note i en undermappe (noter direkte i dagbogsmappen samles ikke).</p>
+<p><strong>Jeg får ingen notifikationer.</strong> Tjek <strong>Systemindstillinger › Notifikationer › Dagenes</strong> (📱 <strong>Indstillinger › Notifikationer › Dagenes</strong>), og at påmindelsen ikke er krydset af, og at dens tidspunkt endnu ikke er passeret.</p>
+<p><strong>En note åbner ikke, når jeg trykker på den (iPhone).</strong> Et kort tryk åbner noten. Holder du fingeren for længe, kommer menuen i stedet – tryk et andet sted for at lukke den, og prøv igen.</p>
+<p><strong>Jeg kan ikke stryge til næste dag (iPhone).</strong> Det virker kun i <strong>Vis</strong>, ikke mens du skriver i <strong>Rediger</strong>. Stryg vandret og tydeligt.</p>
+<p><strong>Vejret bliver tomt, når jeg bruger skabelonen.</strong> Tjek, at appen må bruge din placering, og at du er på nettet.</p>
+<p><strong>Jeg har ændret en side på Mac'en, men widgeten på iPhonen viser det ikke.</strong> Åbn Dagenes på iPhonen én gang; så opdateres widgeten.</p>
+<p><strong>Et afkrydsningsfelt i en tabel kan ikke klikkes.</strong> Det er meningen – kun afkrydsningslinjer uden for tabeller kan krydses af i forhåndsvisningen.</p>
+<p><strong>Hvad appen ikke kan (endnu):</strong></p>
+<ul><li>Den kan ikke oprette eller omdøbe mapper.
+</li><li>På iPhone og iPad: ingen formateringslinje, eksport eller tastaturgenveje.
+</li><li>Når du omdøber en note, opdateres links til den i andre noter ikke (f.eks. Obsidians <code>[[links]]</code>).
+</li><li>Billeder fra internettet hentes ikke i appen; de vises som links.
+</li></ul>
+<hr>
+<p><em>Billederne i denne vejledning er lavet ud fra "Guide"-previews i <code>MyApp/GuideScreenshots.swift</code>, med opdigtet eksempelindhold, på dansk og i lyst udseende. Previewene låser datoen til eksempeldagen (<code>AppClock</code>), så billederne ser ens ud, uanset hvornår de laves. Mac-billederne er beskåret for vinduets titellinje. Billederne med talebobler er previews, der hedder "Guide bubbles" (iPhone-billederne vises på en iPhone 18 Pro i canvas). Widgetbilledet er preview'et i <code>DagenesWidget/DagenesWidget.swift</code>. Vis dem i Xcodes canvas for at opdatere dem.</em></p>
+            <!-- VEJLEDNING SLUT -->
+        </section>
+
+        <section id="support">
+            <h2>Support</h2>
+            <div class="contact">
+                <p style="margin: 0">Har du spørgsmål, fundet en fejl eller et ønske til en ny funktion? Skriv til <a href="mailto:support@dagenes.com">support@dagenes.com</a>. Jeg svarer så hurtigt, jeg kan.</p>
+            </div>
+
+            <h3>Hvad kræver appen?</h3>
+            <p>iOS 27.2, iPadOS 27.2 eller macOS 27.2 eller nyere.</p>
+
+            <h3>Hvordan kommer jeg i gang?</h3>
+            <p>Første gang du åbner appen, trykker du på "Vælg mappe…" og vælger den mappe, din dagbog skal ligge i. Appen lægger en brugervejledning med billeder (<code>README.md</code>) i mappen, og dagens side oprettes automatisk.</p>
+
+            <h3>Hvordan får jeg den samme dagbog på alle mine enheder?</h3>
+            <p>Læg dagbogsmappen i iCloud Drive, og vælg den samme mappe i appen på din Mac, iPhone og iPad. Synkroniseringen klares af iCloud Drive.</p>
+
+            <h3>Hvordan tager jeg backup?</h3>
+            <p>Dagbogen er almindelige filer i din egen mappe, så du kan tage backup af den på samme måde som af dine andre filer, for eksempel med Time Machine eller ved at kopiere mappen.</p>
+
+            <h3>Hvorfor vises vejret eller stedet ikke?</h3>
+            <p>Vejr og stednavn skrives kun på dagens side, når din skabelon indeholder <code>{{weather}}</code> eller <code>{{location}}</code>, og når appen har fået lov til at bruge din lokalitet. Tilladelsen kan ændres under Indstillinger (iPhone og iPad) eller Systemindstillinger (Mac).</p>
+
+            <h3>Hvordan låser jeg appen?</h3>
+            <p>Slå låsen med Face ID eller Touch ID til i appen. Se afsnittet om låsen i brugervejledningen i din dagbogsmappe.</p>
+        </section>
+
+        <section id="privatliv">
+            <h2>Privatlivspolitik</h2>
+            <p class="updated">Senest opdateret: 30. december 2026</p>
+            <p>Dagenes er en app til dagbog, noter og opgaver. Appen er lavet af Henryk ("jeg" herunder). Denne politik forklarer, hvilke oplysninger appen bruger, og hvad der sker med dem.</p>
+
+            <h3>Kort fortalt</h3>
+            <p><strong>Jeg indsamler ingen oplysninger om dig.</strong> Dagenes har ingen konto, ingen server, ingen reklamer, ingen statistik og ingen sporing. Alt, hvad du skriver, bliver på dine egne enheder og i den mappe, du selv har valgt.</p>
+
+            <h3>Dine dagbogsfiler</h3>
+            <p>Dine indlæg, noter, billeder og opgaver gemmes som almindelige filer i en mappe, som du selv vælger. Appen sender dem ikke nogen steder hen.</p>
+            <p>Hvis du lægger mappen i <strong>iCloud Drive</strong> eller en anden skytjeneste, synkroniseres filerne af den tjeneste efter dens egne vilkår. For iCloud gælder <a href="https://www.apple.com/legal/privacy/">Apples privatlivspolitik</a>.</p>
+            <p>Appen husker nogle indstillinger på enheden, for eksempel hvilken mappe du har valgt, dine favoritter og hvor du sidst læste. De forlader ikke enheden. Undtagelsen er favoritterne, som gemmes i din dagbogsmappe.</p>
+
+            <h3>Tilladelser</h3>
+            <p>Appen spørger kun om lov, når du bruger en funktion, der kræver det. Du kan altid trække en tilladelse tilbage under <strong>Indstillinger</strong> (iPhone og iPad) eller <strong>Systemindstillinger</strong> (Mac).</p>
+            <table>
+                <thead>
+                    <tr><th>Tilladelse</th><th>Hvad appen bruger den til</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th>Lokalitet</th><td>Kun når en skabelon indeholder <code>{{location}}</code> eller <code>{{weather}}</code>. Appen finder stednavnet og vejret der, hvor du er. Din position sendes til Apple (Apple Maps og Apple Weather) for at slå stednavn og vejr op. Jeg modtager den ikke, og den gemmes ikke. Kun stednavnet og vejret skrives ind på dagens side.</td></tr>
+                    <tr><th>Kalender</th><td>Kun når en skabelon indeholder <code>{{calendar}}</code>. Appen læser dagens begivenheder på enheden og skriver dem ind på dagens side. Kalenderen ændres ikke, og intet sendes videre.</td></tr>
+                    <tr><th>Kamera og fotos</th><td>Når du selv tager eller vælger et billede til din dagbog. Billedet gemmes i din dagbogsmappe.</td></tr>
+                    <tr><th>Face ID / Touch ID</th><td>Når du har slået låsen til. Selve genkendelsen klares af systemet; appen får kun at vide, om det lykkedes.</td></tr>
+                    <tr><th>Notifikationer</th><td>Til påmindelser, du selv har skrevet. Notifikationerne oprettes lokalt på enheden.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Widget, Siri og Spotlight</h3>
+            <ul>
+                <li><strong>Widgeten</strong> viser dine kommende påmindelser og opgaver. Appen gemmer en kort oversigt et sted på enheden, som kun appen og widgeten kan læse.</li>
+                <li><strong>Siri og Genveje</strong> kan tilføje tekst til dagens indlæg og vise dagens påmindelser. Det foregår på enheden.</li>
+                <li><strong>Spotlight</strong>: Appen kan gøre dine indlæg og noter søgbare i Spotlight på enheden.</li>
+            </ul>
+
+            <h3>Vejrdata</h3>
+            <p>Vejroplysningerne kommer fra Apple Weather. Se <a href="https://developer.apple.com/weatherkit/data-source-attribution/">kilderne til vejrdata</a>.</p>
+
+            <h3>Børn</h3>
+            <p>Appen indsamler ingen oplysninger fra nogen, heller ikke fra børn.</p>
+
+            <h3>Ændringer</h3>
+            <p>Hvis politikken ændres, opdateres denne side, og datoen øverst rettes.</p>
+
+            <h3>Kontakt</h3>
+            <p>Spørgsmål om privatliv kan sendes til <a href="mailto:support@dagenes.com">support@dagenes.com</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Henryk · <a href="mailto:support@dagenes.com">support@dagenes.com</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Add a to-do in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "da" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Tilføj en opgave i ${applicationName}",
+              "Ny opgave i ${applicationName}",
+              "Opret en opgave i ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Add a to-do in ${applicationName}",
+              "New to-do in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Add to my diary in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "da" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Skriv i min dagbog i ${applicationName}",
+              "Skriv i ${applicationName}",
+              "Tilføj til i dag i ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Add to my diary in ${applicationName}",
+              "Write in ${applicationName}",
+              "Add to today in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Add to today in ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilføj til i dag i ${applicationName}"
+          }
+        }
+      }
+    },
+    "New to-do in ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ny opgave i ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open today in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "da" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Åbn i dag i ${applicationName}",
+              "Vis dagens side i ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Open today in ${applicationName}",
+              "Show today's page in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Show today's page in ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis dagens side i ${applicationName}"
+          }
+        }
+      }
+    },
+    "What do I have today in ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvad har jeg i dag i ${applicationName}"
+          }
+        }
+      }
+    },
+    "What's planned today in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "da" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Hvad er planlagt i dag i ${applicationName}",
+              "Hvad har jeg i dag i ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "What's planned today in ${applicationName}",
+              "What do I have today in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Write in ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skriv i ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

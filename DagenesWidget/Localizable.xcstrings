@@ -1,0 +1,82 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "Nothing planned" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intet planlagt"
+          }
+        }
+      }
+    },
+    "Nothing planned today" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intet planlagt i dag"
+          }
+        }
+      }
+    },
+    "Open Dagenes once to show your plans here." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn Dagenes én gang for at vise dine planer her."
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I dag"
+          }
+        }
+      }
+    },
+    "Today in Dagenes" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I dag i Dagenes"
+          }
+        }
+      }
+    },
+    "Today's reminders, tidsrum and to-dos that are due, and what's coming up." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dagens påmindelser, tidsrum og opgaver, der forfalder, samt hvad der venter forude."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

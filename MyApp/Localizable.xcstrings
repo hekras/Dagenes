@@ -1,0 +1,3343 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    ".md" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : ".md"
+          }
+        }
+      }
+    },
+    "“%@” is being downloaded from iCloud. It opens when it’s here." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%@” hentes fra iCloud og åbnes, så snart overførslen er færdig."
+          }
+        }
+      }
+    },
+    "“%@” is being updated from iCloud – it was changed on another device. Try again in a moment." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%@” opdateres fra iCloud, fordi der er foretaget ændringer på en anden enhed. Prøv igen om et øjeblik."
+          }
+        }
+      }
+    },
+    "“%@” was changed on two devices at once. Both versions are kept in the file, marked with ⚠️ – keep the one you want and delete the rest." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "“%@” blev ændret på to enheder samtidig. Begge versioner er bevaret i filen og markeret med ⚠️ – behold den, du vil have, og slet resten."
+          }
+        }
+      }
+    },
+    "#%@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "#%@"
+          }
+        }
+      }
+    },
+    "%@  +%lld" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@  +%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@  +%2$lld"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%lld files" : {
+      "localizations" : {
+        "da" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld fil"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld filer"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld filer"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld files"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld in progress" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld i gang"
+          }
+        }
+      }
+    },
+    "%lld matches in %lld files" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%#@matches@ i %#@files@"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg fil"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg filer"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg filer"
+                    }
+                  }
+                }
+              }
+            },
+            "matches" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg resultat"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg resultater"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg resultater"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%#@matches@ in %#@files@"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg file"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg files"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg files"
+                    }
+                  }
+                }
+              }
+            },
+            "matches" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg match"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg matches"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg matches"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld More" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld mere"
+          }
+        }
+      }
+    },
+    "%lld overdue" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld overskredet"
+          }
+        }
+      }
+    },
+    "%lld reminders due today" : {
+      "localizations" : {
+        "da" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld påmindelse forfalder i dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld påmindelser forfalder i dag"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld påmindelser forfalder i dag"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld reminder due today"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld reminders due today"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "machine_translated",
+                  "value" : "%lld reminders due today"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld words" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld ord"
+          }
+        }
+      }
+    },
+    "%lld years ago" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "for %lld år siden"
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld/%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "%lld/%lld done" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld/%2$lld udført"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld done"
+          }
+        }
+      }
+    },
+    "⏰" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "⏰"
+          }
+        }
+      }
+    },
+    "⏳" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "⏳"
+          }
+        }
+      }
+    },
+    "📅 %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "📅 %@"
+          }
+        }
+      }
+    },
+    "1 year ago" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "for 1 år siden"
+          }
+        }
+      }
+    },
+    "A note is created in the Projects folder from Templates/Project.md." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der oprettes en note i mappen Projects ud fra Templates/Project.md."
+          }
+        }
+      }
+    },
+    "Add a tag like `#project/Website` to a task or a note, or put notes with tasks in a folder." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Føj et tag som `#project/Website` til en opgave eller en note, eller læg noter med opgaver i en mappe."
+          }
+        }
+      }
+    },
+    "Add to Favorites" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Føj til favoritter"
+          }
+        }
+      }
+    },
+    "Add to Today" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Føj til i dag"
+          }
+        }
+      }
+    },
+    "Add to Today's Page" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Føj til dagens side"
+          }
+        }
+      }
+    },
+    "Add To-Do" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tilføj opgave"
+          }
+        }
+      }
+    },
+    "Added the to-do “%@”." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opgaven “%@” blev tilføjet."
+          }
+        }
+      }
+    },
+    "Added to today's page." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Føjet til dagens side."
+          }
+        }
+      }
+    },
+    "Adds a to-do at the end of today's page in the diary." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Føjer en opgave til slutningen af dagens side i dagbogen."
+          }
+        }
+      }
+    },
+    "Adds text at the end of today's page in the diary." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Føjer tekst til slutningen af dagens side i dagbogen."
+          }
+        }
+      }
+    },
+    "All Day" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hele dagen"
+          }
+        }
+      }
+    },
+    "All day:" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hele dagen:"
+          }
+        }
+      }
+    },
+    "All Projects" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Alle projekter"
+          }
+        }
+      }
+    },
+    "and %lld more" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "og %lld mere"
+          }
+        }
+      }
+    },
+    "Back to all projects" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tilbage til alle projekter"
+          }
+        }
+      }
+    },
+    "Bold" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fed"
+          }
+        }
+      }
+    },
+    "Bulleted List" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Punktopstilling"
+          }
+        }
+      }
+    },
+    "Calendar" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kalender"
+          }
+        }
+      }
+    },
+    "Calendar, files, projects and tags" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kalender, filer, projekter og tags"
+          }
+        }
+      }
+    },
+    "Calendar, reminders and to-dos" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kalender, påmindelser og opgaver"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Annuller"
+          }
+        }
+      }
+    },
+    "Cancelled" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Annulleret"
+          }
+        }
+      }
+    },
+    "Changed on Two Devices" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ændret på to enheder"
+          }
+        }
+      }
+    },
+    "Check Document Now" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kontroller dokument nu"
+          }
+        }
+      }
+    },
+    "Check Grammar With Spelling" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kontroller grammatik med stavning"
+          }
+        }
+      }
+    },
+    "Check Spelling While Typing" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kontroller stavning under indtastning"
+          }
+        }
+      }
+    },
+    "Choose Diary Folder" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vælg dagbogsmappe"
+          }
+        }
+      }
+    },
+    "Choose Folder…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vælg mappe…"
+          }
+        }
+      }
+    },
+    "Choose the folder where your diary entries are stored." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vælg den mappe, hvor dagbogsindlæggene gemmes."
+          }
+        }
+      }
+    },
+    "Click to rename the note" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Klik for at omdøbe noten"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Luk"
+          }
+        }
+      }
+    },
+    "Close and go back to the diary" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Luk og gå tilbage til dagbogen"
+          }
+        }
+      }
+    },
+    "Close Panels" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Luk paneler"
+          }
+        }
+      }
+    },
+    "Code" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kode"
+          }
+        }
+      }
+    },
+    "Collapsed" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Slået sammen"
+          }
+        }
+      }
+    },
+    "Collecting tags…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Samler tags…"
+          }
+        }
+      }
+    },
+    "Contents" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indhold"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kopier"
+          }
+        }
+      }
+    },
+    "Correct Spelling Automatically" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ret stavning automatisk"
+          }
+        }
+      }
+    },
+    "Could Not Open Entry" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indlægget kunne ikke åbnes"
+          }
+        }
+      }
+    },
+    "Could Not Open PDF" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDF-dokumentet kunne ikke åbnes"
+          }
+        }
+      }
+    },
+    "Create" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opret"
+          }
+        }
+      }
+    },
+    "Cut" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Klip"
+          }
+        }
+      }
+    },
+    "Cut Line" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "klip linje"
+          }
+        }
+      }
+    },
+    "Dagenes" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dagenes"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dato"
+          }
+        }
+      }
+    },
+    "days written" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "dage med indlæg"
+          }
+        }
+      }
+    },
+    "Days Written" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dage med indlæg"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Slet"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Udført"
+          }
+        }
+      }
+    },
+    "Drag to change the end" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Træk for at ændre slutningen"
+          }
+        }
+      }
+    },
+    "Drag to change the start" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Træk for at ændre starten"
+          }
+        }
+      }
+    },
+    "Due Date" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Forfaldsdato"
+          }
+        }
+      }
+    },
+    "Earlier" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidligere"
+          }
+        }
+      }
+    },
+    "Earlier Years" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidligere år"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rediger"
+          }
+        }
+      }
+    },
+    "Edit Templates…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rediger skabeloner…"
+          }
+        }
+      }
+    },
+    "End" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Slut"
+          }
+        }
+      }
+    },
+    "Every %lld days" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hver %lld. dag"
+          }
+        }
+      }
+    },
+    "Every %lld months" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hver %lld. måned"
+          }
+        }
+      }
+    },
+    "Every %lld weeks" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hver %lld. uge"
+          }
+        }
+      }
+    },
+    "Every %lld years" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hvert %lld. år"
+          }
+        }
+      }
+    },
+    "Every day" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hver dag"
+          }
+        }
+      }
+    },
+    "Every month" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hver måned"
+          }
+        }
+      }
+    },
+    "Every week" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hver uge"
+          }
+        }
+      }
+    },
+    "Every year" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hvert år"
+          }
+        }
+      }
+    },
+    "Expanded" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Udvidet"
+          }
+        }
+      }
+    },
+    "Export" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Eksporter"
+          }
+        }
+      }
+    },
+    "Export as a PDF, a web page or an OpenDocument text" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Eksporter som PDF, webside eller OpenDocument-tekst"
+          }
+        }
+      }
+    },
+    "Favorite" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Favorit"
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Favoritter"
+          }
+        }
+      }
+    },
+    "Files" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Filer"
+          }
+        }
+      }
+    },
+    "Fill in the day from Templates/Daily.md" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Udfyld dagen ud fra Templates/Daily.md"
+          }
+        }
+      }
+    },
+    "Filter tags" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Filtrer tags"
+          }
+        }
+      }
+    },
+    "Format" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "formatering"
+          }
+        }
+      }
+    },
+    "Getting the latest version from iCloud…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Henter den nyeste version fra iCloud…"
+          }
+        }
+      }
+    },
+    "Go to today" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gå til i dag"
+          }
+        }
+      }
+    },
+    "Go to today's entry" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gå til dagens indlæg"
+          }
+        }
+      }
+    },
+    "Has entry" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Har indlæg"
+          }
+        }
+      }
+    },
+    "Has entry, %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Har indlæg, %@"
+          }
+        }
+      }
+    },
+    "Has entry, reminder due" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Har indlæg, påmindelse forfalder"
+          }
+        }
+      }
+    },
+    "Has entry, reminders done" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Har indlæg, påmindelser udført"
+          }
+        }
+      }
+    },
+    "Hide Calendar" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul kalender"
+          }
+        }
+      }
+    },
+    "Hide Checked" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul afkrydsede"
+          }
+        }
+      }
+    },
+    "Hide Done" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul udførte"
+          }
+        }
+      }
+    },
+    "Hide done and cancelled items" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul udførte og annullerede emner"
+          }
+        }
+      }
+    },
+    "Hide done and cancelled tasks" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul udførte og annullerede opgaver"
+          }
+        }
+      }
+    },
+    "Hide Files" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul filer"
+          }
+        }
+      }
+    },
+    "Hide Panels" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul paneler"
+          }
+        }
+      }
+    },
+    "Hide Projects" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul projekter"
+          }
+        }
+      }
+    },
+    "Hide Search Results" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul søgeresultater"
+          }
+        }
+      }
+    },
+    "Hide Tags" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul tags"
+          }
+        }
+      }
+    },
+    "Hide the calendar, reminders and to-dos" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul kalenderen, påmindelserne og opgaverne"
+          }
+        }
+      }
+    },
+    "Hide the files panel" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul filpanelet"
+          }
+        }
+      }
+    },
+    "Hide the projects" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul projekterne"
+          }
+        }
+      }
+    },
+    "Hide the search results" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul søgeresultaterne"
+          }
+        }
+      }
+    },
+    "Hide the tags panel" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul tagpanelet"
+          }
+        }
+      }
+    },
+    "Hide: %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skjul: %@"
+          }
+        }
+      }
+    },
+    "High priority" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Høj prioritet"
+          }
+        }
+      }
+    },
+    "Highest priority" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Højeste prioritet"
+          }
+        }
+      }
+    },
+    "Highlight" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fremhæv"
+          }
+        }
+      }
+    },
+    "Image" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Billede"
+          }
+        }
+      }
+    },
+    "Image not found: %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Billedet blev ikke fundet: %@"
+          }
+        }
+      }
+    },
+    "Images" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Billeder"
+          }
+        }
+      }
+    },
+    "In Progress" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I gang"
+          }
+        }
+      }
+    },
+    "Indent" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indryk"
+          }
+        }
+      }
+    },
+    "Insert" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indsæt"
+          }
+        }
+      }
+    },
+    "Insert a template" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indsæt en skabelon"
+          }
+        }
+      }
+    },
+    "Insert Photo" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indsæt foto"
+          }
+        }
+      }
+    },
+    "Insert Template" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Indsæt skabelon"
+          }
+        }
+      }
+    },
+    "Italic" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kursiv"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Senere"
+          }
+        }
+      }
+    },
+    "Less" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis færre"
+          }
+        }
+      }
+    },
+    "Level %lld" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niveau %lld"
+          }
+        }
+      }
+    },
+    "Line %lld" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Linje %lld"
+          }
+        }
+      }
+    },
+    "Lines starting with #, ## or ### are listed here." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Linjer, der begynder med #, ## eller ###, vises her."
+          }
+        }
+      }
+    },
+    "Lock" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lås"
+          }
+        }
+      }
+    },
+    "Lock Now" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lås nu"
+          }
+        }
+      }
+    },
+    "Lock with %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lås med %@"
+          }
+        }
+      }
+    },
+    "Low priority" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lav prioritet"
+          }
+        }
+      }
+    },
+    "Lowest priority" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Laveste prioritet"
+          }
+        }
+      }
+    },
+    "Medium priority" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mellem prioritet"
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tilstand"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mere"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Navn"
+          }
+        }
+      }
+    },
+    "New Note" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ny note"
+          }
+        }
+      }
+    },
+    "New note in “%@”" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ny note i “%@”"
+          }
+        }
+      }
+    },
+    "New note in the diary folder" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ny note i dagbogsmappen"
+          }
+        }
+      }
+    },
+    "New Note in This Folder" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ny note i denne mappe"
+          }
+        }
+      }
+    },
+    "New Project" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nyt projekt"
+          }
+        }
+      }
+    },
+    "New project from the Project template" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nyt projekt ud fra skabelonen Project"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Næste"
+          }
+        }
+      }
+    },
+    "Next due date" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Næste forfaldsdato"
+          }
+        }
+      }
+    },
+    "No Diary Folder" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen dagbogsmappe"
+          }
+        }
+      }
+    },
+    "No Due Date" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen forfaldsdato"
+          }
+        }
+      }
+    },
+    "No entries or notes use this tag." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen indlæg eller noter bruger dette tag."
+          }
+        }
+      }
+    },
+    "No Files" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen filer"
+          }
+        }
+      }
+    },
+    "No Headings" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen overskrifter"
+          }
+        }
+      }
+    },
+    "No open reminders" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen åbne påmindelser"
+          }
+        }
+      }
+    },
+    "No open tasks" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen åbne opgaver"
+          }
+        }
+      }
+    },
+    "No open to-dos" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen åbne opgaver"
+          }
+        }
+      }
+    },
+    "No Project" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intet projekt"
+          }
+        }
+      }
+    },
+    "No projects yet" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen projekter endnu"
+          }
+        }
+      }
+    },
+    "No reminders" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen påmindelser"
+          }
+        }
+      }
+    },
+    "No Tags" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen tags"
+          }
+        }
+      }
+    },
+    "No tasks" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen opgaver"
+          }
+        }
+      }
+    },
+    "No to-dos" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen opgaver"
+          }
+        }
+      }
+    },
+    "No to-dos in this project" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ingen opgaver i dette projekt"
+          }
+        }
+      }
+    },
+    "Normal priority" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Normal prioritet"
+          }
+        }
+      }
+    },
+    "Notes, images and PDFs" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Noter, billeder og PDF-dokumenter"
+          }
+        }
+      }
+    },
+    "Notes, images and PDFs appear here." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Noter, billeder og PDF-dokumenter vises her."
+          }
+        }
+      }
+    },
+    "Nothing is planned today." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der er intet planlagt i dag."
+          }
+        }
+      }
+    },
+    "Nothing on the Timeline" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intet på tidslinjen"
+          }
+        }
+      }
+    },
+    "Nothing planned" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intet planlagt"
+          }
+        }
+      }
+    },
+    "Nothing to Read" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intet at læse"
+          }
+        }
+      }
+    },
+    "Nothing was added." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der blev ikke tilføjet noget."
+          }
+        }
+      }
+    },
+    "Nothing was written in this period." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der blev ikke skrevet noget i denne periode."
+          }
+        }
+      }
+    },
+    "Nothing written in this period." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intet skrevet i denne periode."
+          }
+        }
+      }
+    },
+    "Numbered List" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nummereret liste"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On This Day" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "På denne dag"
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn"
+          }
+        }
+      }
+    },
+    "Open (task status)" : {
+      "comment" : "Task status: not done yet",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Open"
+          }
+        }
+      }
+    },
+    "Open Dagenes and choose your diary folder first." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn Dagenes, og vælg dagbogsmappen først."
+          }
+        }
+      }
+    },
+    "Open Review" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn evaluering"
+          }
+        }
+      }
+    },
+    "Open the day" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn dagen"
+          }
+        }
+      }
+    },
+    "Open the entry" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn indlægget"
+          }
+        }
+      }
+    },
+    "Open to edit" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn for at redigere"
+          }
+        }
+      }
+    },
+    "Open Today" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn dagens side"
+          }
+        }
+      }
+    },
+    "Open Today's Page" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn dagens side"
+          }
+        }
+      }
+    },
+    "Open where it's written" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbn der, hvor den er skrevet"
+          }
+        }
+      }
+    },
+    "OpenDocument Text (.odt)…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OpenDocument-tekst (.odt)…"
+          }
+        }
+      }
+    },
+    "Opening the diary…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbner dagbogen…"
+          }
+        }
+      }
+    },
+    "Opens Dagenes on today's page." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbner Dagenes på dagens side."
+          }
+        }
+      }
+    },
+    "Opens the entry" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbner indlægget"
+          }
+        }
+      }
+    },
+    "Opens the note" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Åbner noten"
+          }
+        }
+      }
+    },
+    "Outdent" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Formindsk indrykning"
+          }
+        }
+      }
+    },
+    "Overdue" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Overskredet"
+          }
+        }
+      }
+    },
+    "Overview" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Oversigt"
+          }
+        }
+      }
+    },
+    "Passcode" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "kode"
+          }
+        }
+      }
+    },
+    "Password" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "adgangskode"
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sæt ind"
+          }
+        }
+      }
+    },
+    "Paste and Match Style" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sæt ind og tilpas stil"
+          }
+        }
+      }
+    },
+    "PDF…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDF…"
+          }
+        }
+      }
+    },
+    "Photo Library" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fotobibliotek"
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis"
+          }
+        }
+      }
+    },
+    "Previous" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Forrige"
+          }
+        }
+      }
+    },
+    "Project" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Projekt"
+          }
+        }
+      }
+    },
+    "Project / Item" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Projekt/emne"
+          }
+        }
+      }
+    },
+    "Projects" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Projekter"
+          }
+        }
+      }
+    },
+    "Projects and their tasks" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Projekter og deres opgaver"
+          }
+        }
+      }
+    },
+    "Read" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Læs"
+          }
+        }
+      }
+    },
+    "Read everything with #%@ in one page" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Læs alt med #%@ på én side"
+          }
+        }
+      }
+    },
+    "Reading the diary… %@ of %@ files" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Læser dagbogen… %1$@ af %2$@ filer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reading the diary… %1$@ of %2$@ files"
+          }
+        }
+      }
+    },
+    "Reading the diary… %lld of %lld files" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Læser dagbogen… %1$lld af %#@files@"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg fil"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg filer"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg filer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reading the diary… %1$lld of %#@files@"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg file"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg files"
+                    }
+                  },
+                  "zero" : {
+                    "stringUnit" : {
+                      "state" : "machine_translated",
+                      "value" : "%arg files"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Reflect on the period in a note in the Reviews folder" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Reflekter over perioden i en note i mappen Reviews"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opdater"
+          }
+        }
+      }
+    },
+    "Reload the file list" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Genindlæs fillisten"
+          }
+        }
+      }
+    },
+    "Reminder" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Påmindelse"
+          }
+        }
+      }
+    },
+    "Reminder due" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Påmindelse forfalder"
+          }
+        }
+      }
+    },
+    "Reminder due today. Click to open where it's written." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Påmindelsen forfalder i dag. Klik for at åbne der, hvor den er skrevet."
+          }
+        }
+      }
+    },
+    "Reminders" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Påmindelser"
+          }
+        }
+      }
+    },
+    "Reminders done" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Påmindelser udført"
+          }
+        }
+      }
+    },
+    "Reminders, tidsrum and to-dos with a due date appear here." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Påmindelser, tidsrum og opgaver med en forfaldsdato vises her."
+          }
+        }
+      }
+    },
+    "Remove from Favorites" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fjern fra favoritter"
+          }
+        }
+      }
+    },
+    "Rename" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Omdøb"
+          }
+        }
+      }
+    },
+    "Renames the note and its file" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Omdøber noten og dens fil"
+          }
+        }
+      }
+    },
+    "Review this month" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Evaluer denne måned"
+          }
+        }
+      }
+    },
+    "Review this week" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Evaluer denne uge"
+          }
+        }
+      }
+    },
+    "Search all files" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Søg i alle filer"
+          }
+        }
+      }
+    },
+    "Search Results" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Søgeresultater"
+          }
+        }
+      }
+    },
+    "Search Your Diary" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Søg i dagbogen"
+          }
+        }
+      }
+    },
+    "Searching…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Søger…"
+          }
+        }
+      }
+    },
+    "Select All" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vælg alt"
+          }
+        }
+      }
+    },
+    "Show All" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis alt"
+          }
+        }
+      }
+    },
+    "Show all items" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis alle emner"
+          }
+        }
+      }
+    },
+    "Show all tasks" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis alle opgaver"
+          }
+        }
+      }
+    },
+    "Show everything on this day" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis alt på denne dag"
+          }
+        }
+      }
+    },
+    "Show everywhere #%@ is used" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis alle steder, hvor #%@ bruges"
+          }
+        }
+      }
+    },
+    "Show only the first five" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis kun de første fem"
+          }
+        }
+      }
+    },
+    "Show only unchecked items" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis kun ikke-afkrydsede emner"
+          }
+        }
+      }
+    },
+    "Show Panels" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis paneler"
+          }
+        }
+      }
+    },
+    "Show Search Results" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis søgeresultater"
+          }
+        }
+      }
+    },
+    "Show Spelling and Grammar" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis stavning og grammatik"
+          }
+        }
+      }
+    },
+    "Show the document's headings" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis dokumentets overskrifter"
+          }
+        }
+      }
+    },
+    "Show the search results" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis søgeresultaterne"
+          }
+        }
+      }
+    },
+    "Show the to-dos of one project" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis opgaverne i ét projekt"
+          }
+        }
+      }
+    },
+    "Show: %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vis: %@"
+          }
+        }
+      }
+    },
+    "Showing project: %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Viser projekt: %@"
+          }
+        }
+      }
+    },
+    "Showing to-dos without a project" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Viser opgaver uden projekt"
+          }
+        }
+      }
+    },
+    "Something Went Wrong" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Der opstod en fejl"
+          }
+        }
+      }
+    },
+    "Spelling and Grammar" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stavning og grammatik"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
+    "Start with the Daily Template" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Start med dagsskabelonen"
+          }
+        }
+      }
+    },
+    "still open" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "stadig åbne"
+          }
+        }
+      }
+    },
+    "Still Open" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Stadig åbne"
+          }
+        }
+      }
+    },
+    "Strikethrough" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gennemstreget"
+          }
+        }
+      }
+    },
+    "Subtask" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Delopgave"
+          }
+        }
+      }
+    },
+    "Subtasks done" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Udførte delopgaver"
+          }
+        }
+      }
+    },
+    "Tags" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tags"
+          }
+        }
+      }
+    },
+    "Tags used in the diary" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tags, der bruges i dagbogen"
+          }
+        }
+      }
+    },
+    "Take Photo" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tag foto"
+          }
+        }
+      }
+    },
+    "tasks done" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "opgaver udført"
+          }
+        }
+      }
+    },
+    "Tells you today's reminders, tidsrum and to-dos that are due." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fortæller dig om dagens påmindelser, tidsrum og opgaver, der forfalder."
+          }
+        }
+      }
+    },
+    "Text" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tekst"
+          }
+        }
+      }
+    },
+    "The diary is locked." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dagbogen er låst."
+          }
+        }
+      }
+    },
+    "The one after" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Den næste"
+          }
+        }
+      }
+    },
+    "The one before" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Den forrige"
+          }
+        }
+      }
+    },
+    "This Week" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Denne uge"
+          }
+        }
+      }
+    },
+    "Tidsrum" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidsrum"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidspunkt"
+          }
+        }
+      }
+    },
+    "Timeline" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidslinje"
+          }
+        }
+      }
+    },
+    "Timeline of projects, reminders and tidsrum" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tidslinje over projekter, påmindelser og tidsrum"
+          }
+        }
+      }
+    },
+    "Title" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Titel"
+          }
+        }
+      }
+    },
+    "To-Do" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opgave"
+          }
+        }
+      }
+    },
+    "To-dos" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Opgaver"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I dag"
+          }
+        }
+      }
+    },
+    "Today: %@." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "I dag: %@."
+          }
+        }
+      }
+    },
+    "Today's Plan" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dagens plan"
+          }
+        }
+      }
+    },
+    "Turn off the lock for your diary." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Slå dagbogslåsen fra."
+          }
+        }
+      }
+    },
+    "Turn on the lock for your diary." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Slå dagbogslåsen til."
+          }
+        }
+      }
+    },
+    "Type" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Type"
+          }
+        }
+      }
+    },
+    "Type in the search field and press Return." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skriv i søgefeltet, og tryk på Retur."
+          }
+        }
+      }
+    },
+    "Underline" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Understreget"
+          }
+        }
+      }
+    },
+    "Unlock with %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lås op med %@"
+          }
+        }
+      }
+    },
+    "Unlock your diary." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lås dagbogen op."
+          }
+        }
+      }
+    },
+    "Untitled" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Uden navn"
+          }
+        }
+      }
+    },
+    "W%lld" : {
+      "comment" : "Week number on the timeline axis",
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "U%lld"
+          }
+        }
+      }
+    },
+    "Web Page (HTML + CSS)…" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Webside (HTML + CSS)…"
+          }
+        }
+      }
+    },
+    "Week %lld, %@" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Uge %1$lld, %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Week %1$lld, %2$@"
+          }
+        }
+      }
+    },
+    "What do you want to write?" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hvad vil du skrive?"
+          }
+        }
+      }
+    },
+    "What's Planned Today" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hvad er planlagt i dag"
+          }
+        }
+      }
+    },
+    "What's the to-do?" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Hvad er opgaven?"
+          }
+        }
+      }
+    },
+    "words" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ord"
+          }
+        }
+      }
+    },
+    "Write a tag like #idea in an entry or note." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skriv et tag som #idé i et indlæg eller en note."
+          }
+        }
+      }
+    },
+    "Write Review" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Skriv evaluering"
+          }
+        }
+      }
+    },
+    "Zoom In" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoom ind"
+          }
+        }
+      }
+    },
+    "Zoom in (or pinch, or ⌘-scroll)" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoom ind (eller knib, eller rul med ⌘)"
+          }
+        }
+      }
+    },
+    "Zoom Out" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoom ud"
+          }
+        }
+      }
+    },
+    "Zoom out (or pinch, or ⌘-scroll)" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoom ud (eller knib, eller rul med ⌘)"
+          }
+        }
+      }
+    },
+    "Zoom to show every item" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zoom, så alle emner vises"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}
